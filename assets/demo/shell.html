@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>الترويسة والتذييل — كود المنصات</title>
+  <link rel="stylesheet" href="../css/dga-fonts.css">
+  <link rel="stylesheet" href="../css/dga-tokens.css">
+  <link rel="stylesheet" href="../css/components/dga-button.css">
+  <link rel="stylesheet" href="../css/components/dga-shell.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--dga-font-family-text); background: var(--dga-background-body); color: var(--dga-text-default); }
+    main { max-width: var(--dga-container-max-width-desktop); margin-inline: auto; padding: var(--dga-section-padding); min-block-size: 40vh; }
+    main h1 { margin: 0 0 var(--dga-spacing-md); font-size: var(--dga-display-sm-font-size); line-height: var(--dga-display-sm-line-height); font-weight: var(--dga-font-weight-bold); color: var(--dga-text-display); }
+    main p { margin: 0 0 var(--dga-spacing-xl); color: var(--dga-text-primary-paragraph); }
+    .logo-mark { display: inline-flex; align-items: center; gap: var(--dga-spacing-md); font-weight: var(--dga-font-weight-bold); color: var(--dga-text-primary-sa-flag); }
+    .logo-mark span { display: inline-grid; place-items: center; inline-size: 40px; block-size: 40px; border-radius: var(--dga-radius-md); background: var(--dga-background-primary); color: var(--dga-text-oncolor-primary); }
+  </style>
+</head>
+<body>
+  <header class="dga-header dga-header--divider">
+    <div class="dga-header__inner">
+      <a class="dga-header__logo" href="#"><span class="logo-mark"><span aria-hidden="true">ج</span>اسم الجهة</span></a>
+      <nav class="dga-header__nav" id="main-nav" aria-label="القائمة الرئيسية">
+        <ul>
+          <li><a class="dga-header__item" href="#" aria-current="page">الرئيسية</a></li>
+          <li><a class="dga-header__item" href="#">الخدمات</a></li>
+          <li><a class="dga-header__item" href="#">عن الجهة</a></li>
+          <li><a class="dga-header__item" href="#">المركز الإعلامي</a></li>
+          <li><a class="dga-header__item" href="#">تواصل معنا</a></li>
+        </ul>
+      </nav>
+      <ul class="dga-header__actions">
+        <li><a class="dga-header__item dga-header__item--icon" href="#" aria-label="بحث"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></a></li>
+        <li><a class="dga-header__item" href="#" lang="en"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18" fill="none" stroke="currentColor" stroke-width="1.75"/></svg><span class="dga-header__label">English</span></a></li>
+        <li><a class="dga-header__item" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg><span class="dga-header__label">تسجيل الدخول</span></a></li>
+        <li><button class="dga-header__item dga-header__item--icon dga-header__toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="القائمة" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main>
+    <h1>الترويسة والتذييل</h1>
+    <p>صفحة عرض لمكونَي الهيكل العام. صغّر عرض النافذة تحت 960px لترى قائمة الجوال.</p>
+    <button type="button" class="dga-btn dga-btn--secondary-outline dga-btn--md" id="theme" aria-pressed="false">الوضع الداكن</button>
+    <button type="button" class="dga-btn dga-btn--secondary-outline dga-btn--md" id="footer-style" aria-pressed="false">تذييل أخضر</button>
+  </main>
+
+  <footer class="dga-footer" id="footer">
+    <div class="dga-footer__inner">
+      <div class="dga-footer__columns">
+        <section class="dga-footer__column" aria-labelledby="f1"><h2 class="dga-footer__title" id="f1">عن الجهة</h2><ul><li><a href="#">من نحن</a></li><li><a href="#">الرؤية والرسالة</a></li><li><a href="#">الهيكل التنظيمي</a></li></ul></section>
+        <section class="dga-footer__column" aria-labelledby="f2"><h2 class="dga-footer__title" id="f2">الخدمات</h2><ul><li><a href="#">دليل الخدمات</a></li><li><a href="#">الخدمات الإلكترونية</a></li><li><a href="#">قياس رضا المستفيدين</a></li></ul></section>
+        <section class="dga-footer__column" aria-labelledby="f3"><h2 class="dga-footer__title" id="f3">المركز الإعلامي</h2><ul><li><a href="#">الأخبار</a></li><li><a href="#">الفعاليات</a></li></ul></section>
+        <section class="dga-footer__column" aria-labelledby="f4"><h2 class="dga-footer__title" id="f4">تواصل معنا</h2><ul><li><a href="#">مركز الاتصال</a></li><li><a href="#">البلاغات</a></li></ul>
+          <ul class="dga-footer__social" aria-label="حسابات التواصل الاجتماعي"><li><a href="#" aria-label="إكس"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></a></li><li><a href="#" aria-label="لينكدإن"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/></svg></a></li></ul>
+        </section>
+      </div>
+      <div class="dga-footer__bottom">
+        <div class="dga-footer__meta">
+          <ul class="dga-footer__links"><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">شروط الاستخدام</a></li><li><a href="#">خريطة الموقع</a></li></ul>
+          <p class="dga-footer__copyright">جميع الحقوق محفوظة © 2026</p>
+        </div>
+        <div class="dga-footer__logos"><span class="logo-mark"><span aria-hidden="true">ج</span>اسم الجهة</span></div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/dga-header.js"></script>
+  <script>
+    const root = document.documentElement, theme = document.getElementById('theme'), fs = document.getElementById('footer-style'), footer = document.getElementById('footer');
+    const setTheme = dark => { root.dataset.theme = dark ? 'dark' : 'light'; theme.setAttribute('aria-pressed', String(dark)); theme.textContent = dark ? 'الوضع الفاتح' : 'الوضع الداكن'; };
+    theme.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
+    fs.addEventListener('click', () => { const b = footer.classList.toggle('dga-footer--brand'); fs.setAttribute('aria-pressed', String(b)); });
+    if (location.hash.includes('dark')) setTheme(true);
+    if (location.hash.includes('brand')) fs.click();
+    if (location.hash.includes('ltr')) { root.dir = 'ltr'; root.lang = 'en'; }
+  </script>
+</body>
+</html>

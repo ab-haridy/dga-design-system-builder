@@ -1,0 +1,126 @@
+/* Card — Platforms Code "Card" component. Spec: references/components/card.md
+ * Types:   default (<article>), expandable (<details>), selectable (<label> wrapping a checkbox or radio)
+ * Effects: --shadow (default look in Figma), --stroke, or neither (no shadow)
+ * Parts:   __image __icon __body __title __description __tags __actions __more */
+
+.dga-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--dga-card-lg-gap);
+  box-sizing: border-box;
+  padding: var(--dga-spacing-xl);
+  border-radius: var(--dga-card-radius);
+  background: var(--dga-background-card);
+  color: var(--dga-text-default);
+  /* 2px border in the card color keeps the size stable when focus or selection draws a visible border. */
+  border: 2px solid var(--dga-background-card);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+}
+.dga-card--shadow { box-shadow: var(--dga-shadow-md); }
+.dga-card--stroke { box-shadow: inset 0 0 0 1px var(--dga-border-neutral-primary); }
+
+.dga-card__image {
+  display: block;
+  inline-size: 100%;
+  block-size: 200px;
+  object-fit: cover;
+  border-radius: var(--dga-radius-lg);
+}
+.dga-card__icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: var(--dga-radius-full);
+  background: var(--dga-background-brand-light);
+  color: var(--dga-icon-success);
+}
+.dga-card__icon > svg { inline-size: 24px; block-size: 24px; }
+.dga-card__body { display: flex; flex-direction: column; gap: var(--dga-text-content-gap); }
+.dga-card__title {
+  margin: 0;
+  font-size: var(--dga-text-lg-font-size);
+  line-height: var(--dga-text-lg-line-height);
+  font-weight: var(--dga-font-weight-bold);
+  color: var(--dga-text-display);
+}
+.dga-card__description {
+  margin: 0;
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+  font-weight: var(--dga-font-weight-regular);
+  color: var(--dga-text-default);
+}
+.dga-card__tags { display: flex; flex-wrap: wrap; gap: var(--dga-spacing-md); }
+.dga-card__actions { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--dga-spacing-lg); margin-block-start: auto; }
+
+/* Whole-card link: put the link on the title and let it cover the card. */
+.dga-card__title a { color: inherit; text-decoration: none; }
+.dga-card__title a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.dga-card:has(.dga-card__title a:hover) { background: var(--dga-background-neutral-50); }
+.dga-card:focus-visible,
+.dga-card:has(.dga-card__title a:focus-visible) { outline: none; border-color: var(--dga-border-black); }
+.dga-card__title a:focus-visible { outline: none; }
+
+/* ---------- expandable: <details class="dga-card dga-card--expandable"> ---------- */
+.dga-card--expandable > summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--dga-spacing-xl);
+  list-style: none;
+  cursor: pointer;
+}
+.dga-card--expandable > summary::-webkit-details-marker { display: none; }
+.dga-card--expandable > summary::after {
+  content: "";
+  flex: none;
+  inline-size: 24px;
+  block-size: 24px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 280ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.dga-card--expandable[open] > summary::after { transform: rotate(180deg); }
+.dga-card--expandable:hover { background: var(--dga-background-neutral-50); }
+.dga-card--expandable:has(> summary:focus-visible) { border-color: var(--dga-border-black); }
+.dga-card--expandable > summary:focus-visible { outline: none; }
+
+/* ---------- selectable: <label class="dga-card dga-card--selectable"><input type="checkbox|radio" class="dga-card__control"> ---------- */
+.dga-card--selectable { cursor: pointer; padding-inline-end: calc(var(--dga-spacing-xl) + 32px); }
+.dga-card--selectable:hover { background: var(--dga-background-neutral-50); }
+.dga-card__control {
+  position: absolute;
+  inset-block-start: var(--dga-spacing-xl);
+  inset-inline-end: var(--dga-spacing-xl);
+  inline-size: 20px;
+  block-size: 20px;
+  margin: 0;
+  accent-color: var(--dga-control-primary-checked);
+}
+.dga-card--selectable:has(.dga-card__control:checked) { border-color: var(--dga-border-primary); background: var(--dga-background-primary-25); }
+.dga-card--selectable:has(.dga-card__control:focus-visible) { border-color: var(--dga-border-black); }
+.dga-card__control:focus-visible { outline: none; }
+
+/* ---------- disabled ---------- */
+.dga-card[aria-disabled="true"], .dga-card--selectable:has(.dga-card__control:disabled) {
+  color: var(--dga-text-default-disabled);
+  background: transparent;
+  border-color: transparent;
+  box-shadow: inset 0 0 0 1px var(--dga-border-disabled);
+  cursor: not-allowed;
+}
+.dga-card[aria-disabled="true"] :is(.dga-card__title, .dga-card__description),
+.dga-card--selectable:has(.dga-card__control:disabled) :is(.dga-card__title, .dga-card__description) { color: var(--dga-text-default-disabled); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dga-card--expandable > summary::after { transition: none; }
+}
+@media (forced-colors: active) {
+  .dga-card { border-color: CanvasText; }
+}

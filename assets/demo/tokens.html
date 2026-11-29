@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>رموز التصميم — كود المنصات</title>
+  <link rel="stylesheet" href="../css/dga-fonts.css">
+  <link rel="stylesheet" href="../css/dga-tokens.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--dga-font-family-text);
+      font-size: var(--dga-text-md-font-size);
+      line-height: var(--dga-text-md-line-height);
+      background: var(--dga-background-body);
+      color: var(--dga-text-default);
+    }
+    header {
+      background: var(--dga-background-nav-header);
+      color: var(--dga-text-oncolor-primary);
+      padding-block: var(--dga-spacing-xl);
+      padding-inline: var(--dga-container-padding-desktop);
+      display: flex; gap: var(--dga-spacing-xl); align-items: center; justify-content: space-between; flex-wrap: wrap;
+    }
+    header h1 { margin: 0; font-size: var(--dga-display-xs-font-size); line-height: var(--dga-display-xs-line-height); font-weight: var(--dga-font-weight-semibold); }
+    header button {
+      font: inherit; font-weight: var(--dga-font-weight-medium); cursor: pointer;
+      padding: var(--dga-spacing-md) var(--dga-buttons-md-padding);
+      border-radius: var(--dga-radius-sm); border: 1px solid var(--dga-border-oncolor-transparent-30);
+      background: transparent; color: inherit;
+    }
+    header button:focus-visible { outline: 2px solid var(--dga-text-oncolor-primary); outline-offset: 2px; }
+    main { max-width: var(--dga-container-max-width-desktop); margin-inline: auto; padding: var(--dga-section-padding); display: grid; gap: var(--dga-section-gap); }
+    section { background: var(--dga-background-card); border-radius: var(--dga-card-radius); padding: var(--dga-card-lg-padding); box-shadow: var(--dga-shadow-sm); }
+    h2 { margin: 0 0 var(--dga-spacing-xl); font-size: var(--dga-text-xl-font-size); line-height: var(--dga-text-xl-line-height); font-weight: var(--dga-font-weight-semibold); color: var(--dga-text-display); }
+    h3 { margin: var(--dga-spacing-3xl) 0 var(--dga-spacing-md); font-size: var(--dga-text-md-font-size); font-weight: var(--dga-font-weight-semibold); color: var(--dga-text-primary-paragraph); }
+    .grid { display: grid; gap: var(--dga-spacing-md); grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+    .swatch { border: 1px solid var(--dga-border-neutral-secondary); border-radius: var(--dga-radius-md); overflow: hidden; background: var(--dga-background-card); }
+    .swatch div { height: 48px; }
+    .swatch code { display: block; padding: var(--dga-spacing-xs) var(--dga-spacing-md); font-size: var(--dga-text-xs-font-size); line-height: var(--dga-text-xs-line-height); color: var(--dga-text-secondary-paragraph); direction: ltr; text-align: start; overflow-wrap: anywhere; }
+    .row { display: flex; align-items: baseline; gap: var(--dga-spacing-xl); padding-block: var(--dga-spacing-xs); border-block-end: 1px solid var(--dga-border-neutral-tertiary); flex-wrap: wrap; }
+    .row code { min-width: 9rem; font-size: var(--dga-text-xs-font-size); color: var(--dga-text-secondary-paragraph); direction: ltr; }
+    .bar { block-size: 12px; background: var(--dga-background-primary); border-radius: var(--dga-radius-xs); }
+    .box { inline-size: 72px; block-size: 72px; background: var(--dga-background-primary-50); border: 1px solid var(--dga-border-primary); }
+    .shadow { inline-size: 120px; block-size: 72px; background: var(--dga-background-card); border-radius: var(--dga-radius-md); }
+    noscript p { color: var(--dga-text-error); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>رموز التصميم (Design Tokens)</h1>
+    <button type="button" id="theme" aria-pressed="false">الوضع الداكن</button>
+  </header>
+  <main>
+    <noscript><p>تُعرض القوائم بـ JavaScript لأنها تُقرأ من ملف dga-tokens.css مباشرة.</p></noscript>
+    <section aria-labelledby="h-prim"><h2 id="h-prim">الألوان الأساسية</h2><div id="primitives"></div></section>
+    <section aria-labelledby="h-sem"><h2 id="h-sem">ألوان الأدوار (تتغير مع الوضع الداكن)</h2><div id="semantic"></div></section>
+    <section aria-labelledby="h-type"><h2 id="h-type">الطباعة</h2><div id="type"></div></section>
+    <section aria-labelledby="h-space"><h2 id="h-space">المسافات (تتغير مع عرض الشاشة)</h2><div id="space"></div></section>
+    <section aria-labelledby="h-radius"><h2 id="h-radius">الزوايا والظلال</h2><div id="radius" class="grid"></div><h3>الظلال</h3><div id="shadows" class="grid"></div></section>
+  </main>
+  <script>
+    const root = document.documentElement;
+    const btn = document.getElementById('theme');
+    const setTheme = dark => {
+      root.dataset.theme = dark ? 'dark' : 'light';
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.textContent = dark ? 'الوضع الفاتح' : 'الوضع الداكن';
+    };
+    btn.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
+    if (location.hash === '#dark') setTheme(true);
+
+    const names = [];
+    for (const sheet of document.styleSheets) {
+      if (!sheet.href || !sheet.href.endsWith('dga-tokens.css')) continue;
+      const first = [...sheet.cssRules].find(r => r.selectorText === ':root');
+      for (const p of first.style) if (p.startsWith('--dga-')) names.push(p);
+    }
+    const el = (tag, attrs = {}, kids = []) => { const n = document.createElement(tag); Object.assign(n, attrs); n.append(...kids); return n; };
+    const swatch = name => el('div', { className: 'swatch' }, [el('div', { style: `background: var(${name})` }), el('code', { textContent: name.replace('--dga-', '') })]);
+    const group = (target, title, list, make, cls = 'grid') => {
+      if (!list.length) return;
+      if (title) target.append(el('h3', { textContent: title }));
+      target.append(el('div', { className: cls }, list.map(make)));
+    };
+
+    // Chrome does not keep declaration order for custom properties, so sort shades by their number.
+    const shade = n => { const m = n.match(/-(\d+)(-primary)?$/); return m ? +m[1] : -1; };
+    const byShade = list => [...list].sort((a, b) => a.replace(/-\d+(-primary)?$/, '').localeCompare(b.replace(/-\d+(-primary)?$/, '')) || shade(a) - shade(b));
+    const prim = names.filter(n => n.startsWith('--dga-colors-'));
+    const families = [...new Set(prim.map(n => n.replace('--dga-colors-', '').replace(/-(\d+|white|black)(-primary)?$/, '').replace(/^alpha-.*/, 'alpha')))];
+    const primEl = document.getElementById('primitives');
+    families.forEach(f => group(primEl, f, byShade(prim.filter(n => n.replace('--dga-colors-', '').startsWith(f))), swatch));
+
+    const semEl = document.getElementById('semantic');
+    for (const g of ['background', 'text', 'border', 'icon', 'link', 'button-background']) {
+      group(semEl, g, names.filter(n => n.startsWith(`--dga-${g}-`)), swatch);
+    }
+
+    const typeEl = document.getElementById('type');
+    names.filter(n => n.endsWith('-font-size')).forEach(n => {
+      const key = n.replace('--dga-', '').replace('-font-size', '');
+      typeEl.append(el('div', { className: 'row' }, [
+        el('code', { textContent: key }),
+        el('span', { textContent: 'كود المنصات Platforms Code', style: `font-size: var(${n}); line-height: var(--dga-${key}-line-height); letter-spacing: var(--dga-${key}-letter-spacing)` }),
+      ]));
+    });
+
+    const spaceEl = document.getElementById('space');
+    names.filter(n => /^--dga-spacing-(none|xxs|xs|sm|md|lg|\d*xl)$/.test(n)).forEach(n => {
+      spaceEl.append(el('div', { className: 'row' }, [el('code', { textContent: n.replace('--dga-', '') }), el('div', { className: 'bar', style: `inline-size: var(${n})` })]));
+    });
+    group(spaceEl, 'card-lg-padding / section-padding', ['--dga-card-lg-padding', '--dga-section-padding'], n => el('div', { className: 'row' }, [el('code', { textContent: n.replace('--dga-', '') }), el('div', { className: 'bar', style: `inline-size: var(${n})` })]), '');
+
+    document.getElementById('radius').append(...names.filter(n => /^--dga-(radius-(none|xs|sm|md|lg|xl|full)|card-radius)$/.test(n)).map(n =>
+      el('div', {}, [el('div', { className: 'box', style: `border-radius: var(${n})` }), el('code', { textContent: n.replace('--dga-', '') })])));
+    document.getElementById('shadows').append(...names.filter(n => n.startsWith('--dga-shadow-')).map(n =>
+      el('div', {}, [el('div', { className: 'shadow', style: `box-shadow: var(${n})` }), el('code', { textContent: n.replace('--dga-', '') })])));
+  </script>
+</body>
+</html>

@@ -1,0 +1,229 @@
+/* Form field — Platforms Code "Label", "Text Input" and helper text. Spec: references/components/text-input.md
+ * Markup:
+ *   <div class="dga-field">
+ *     <label class="dga-label" for="name">الاسم <span class="dga-label__required" aria-hidden="true">*</span></label>
+ *     <div class="dga-input">
+ *       <input class="dga-input__field" id="name" required aria-describedby="name-help">
+ *     </div>
+ *     <p class="dga-helper-text" id="name-help">كما في الهوية الوطنية</p>
+ *   </div>
+ * Input sizes:  default (40px)  --md (32px)
+ * Input styles: default  --lighter  --darker
+ * Error:   aria-invalid="true" on the <input> (or .dga-input--error), plus a helper text with --error
+ * States:  hover, focus (animated bottom bar), [readonly], [disabled] come from the native <input>. */
+
+.dga-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dga-field-label-gap);
+  font-family: var(--dga-font-family-text);
+}
+
+/* ---------- label ---------- */
+.dga-label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--dga-label-gap);
+  color: var(--dga-field-text-label);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+  font-weight: var(--dga-font-weight-regular);
+}
+.dga-label--md { font-size: var(--dga-text-sm-font-size); line-height: var(--dga-text-sm-line-height); }
+.dga-label--semibold { font-weight: var(--dga-font-weight-semibold); }
+.dga-label__required { color: var(--dga-field-border-error); }
+.dga-label--disabled, .dga-label--disabled .dga-label__required,
+.dga-field:has(.dga-input__field:disabled) .dga-label,
+.dga-field:has(.dga-input__field:disabled) .dga-label__required { color: var(--dga-text-default-disabled); }
+
+/* ---------- input container ---------- */
+.dga-input {
+  /* Light mode default border is control-border: field-border-default is 2.51:1 on white (accessibility-rtl.md#contrast). */
+  --_bd-rest: var(--dga-control-border);
+  --_err: var(--dga-field-border-error);
+  --_bd: var(--_bd-rest);
+  --_bd-hover: var(--dga-field-border-hovered);
+  --_bg: var(--dga-field-background-default);
+  --_bar: var(--dga-field-border-pressed);
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--dga-spacing-xs);
+  box-sizing: border-box;
+  block-size: 40px;
+  inline-size: 100%;
+  padding-block: 0;
+  padding-inline: var(--dga-spacing-md);
+  border: 1px solid var(--_bd);
+  border-radius: var(--dga-radius-sm);
+  background: var(--_bg);
+  color: var(--dga-text-default);
+}
+/* Focus bar: a 2px bottom line that grows from the center on focus. */
+.dga-input::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  border-block-end: 2px solid var(--_bar);
+  pointer-events: none;
+  clip-path: inset(0 50%);
+  transition: clip-path 200ms ease-in-out;
+}
+.dga-input:hover { border-color: var(--_bd-hover); }
+.dga-input:focus-within::after { clip-path: inset(0 0); }
+
+.dga-input__field {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+  font-weight: var(--dga-font-weight-regular);
+}
+.dga-input__field::placeholder { color: var(--dga-field-text-placeholder); opacity: 1; }
+
+.dga-input__icon { display: inline-flex; flex: none; color: var(--dga-field-border-hovered); }
+.dga-input__icon > svg { inline-size: 20px; block-size: 20px; }
+/* Prefix or suffix text such as a currency or a country code. */
+.dga-input__affix {
+  flex: none;
+  color: var(--dga-text-secondary-paragraph);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+}
+
+/* ---------- sizes ---------- */
+.dga-input--md { block-size: 32px; }
+.dga-input--md .dga-input__icon > svg { inline-size: 16px; block-size: 16px; }
+
+/* ---------- textarea: <div class="dga-input dga-input--textarea"><textarea class="dga-input__field" rows="4"> ---------- */
+.dga-input--textarea {
+  align-items: stretch;
+  block-size: auto;
+  padding-block: var(--dga-textarea-container-padding-top-and-bottom);
+  padding-inline: var(--dga-textarea-container-padding-left-and-right);
+}
+textarea.dga-input__field {
+  block-size: auto;
+  min-block-size: calc(var(--dga-text-md-line-height) * 3);
+  resize: vertical;
+}
+/* Character counter under a textarea. The numbers sit in a dir="ltr" span, otherwise an RTL page shows "500 / 0":
+ * <p class="dga-helper-text dga-helper-text--counter" aria-live="polite"><span dir="ltr">0 / 500</span></p> */
+.dga-helper-text--counter { justify-content: flex-end; font-variant-numeric: tabular-nums; }
+
+/* ---------- select: <div class="dga-input dga-input--select"><select class="dga-input__field"> ----------
+ * Native <select>: the browser draws the option list, so keyboard, type-ahead and mobile pickers work.
+ * Use it for single choice. Multi-select with search is a separate component. */
+.dga-input--select {
+  --_chevron: 20px;
+  padding-inline: var(--dga-dropdown-container-padding-left-and-right);
+}
+.dga-input--md.dga-input--select { --_chevron: 16px; }
+/* Chevron drawn on the container so it takes icon-default in both themes and sits at the inline end in RTL and LTR. */
+.dga-input--select::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-end: var(--dga-dropdown-container-padding-left-and-right);
+  inline-size: var(--_chevron);
+  background: var(--dga-icon-default);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5 7.5l5 5 5-5' fill='none' stroke='black' stroke-width='1.75' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+.dga-input--select:has(select:disabled)::before { background: var(--dga-text-default-disabled); }
+select.dga-input__field {
+  appearance: none;
+  -webkit-appearance: none;
+  cursor: pointer;
+  padding-inline-end: calc(var(--_chevron) + var(--dga-dropdown-icon-content));
+}
+/* Placeholder option: <option value="" disabled selected hidden>اختر…</option> with required on the select. */
+select.dga-input__field:invalid { color: var(--dga-field-text-placeholder); }
+select.dga-input__field option { color: var(--dga-text-default); background: var(--dga-background-menu); }
+
+/* ---------- styles ---------- */
+.dga-input--lighter { --_bd: transparent; --_bd-hover: var(--dga-field-border-default); --_bg: var(--dga-field-background-lighter); }
+.dga-input--darker { --_bd: transparent; --_bd-hover: var(--dga-field-border-default); --_bg: var(--dga-field-background-darker); }
+.dga-input--lighter:focus-within, .dga-input--darker:focus-within { border-color: var(--dga-field-border-default); }
+.dga-input--darker:focus-within { background: var(--dga-field-background-default); }
+
+/* ---------- error ---------- */
+.dga-input--error, .dga-input:has(.dga-input__field[aria-invalid="true"]) {
+  --_bd: var(--_err);
+  --_bd-hover: var(--_err);
+  --_bar: var(--_err);
+}
+
+/* ---------- read-only and disabled ---------- */
+/* Read-only: Foundations uses border-neutral-primary (1.46:1 on white). The field stays focusable, so it keeps
+ * the rest border instead (control-border in light, field-border-default in dark) and no hover change. */
+.dga-input:has(.dga-input__field[readonly]) {
+  --_bd: var(--_bd-rest);
+  --_bd-hover: var(--_bd-rest);
+  --_bg: var(--dga-field-background-default);
+  color: var(--dga-field-text-readonly);
+}
+.dga-input:has(.dga-input__field:disabled) {
+  --_bd: var(--dga-border-disabled);
+  --_bd-hover: var(--dga-border-disabled);
+  color: var(--dga-text-default-disabled);
+  cursor: not-allowed;
+}
+.dga-input:has(.dga-input__field:disabled)::after { display: none; }
+.dga-input:has(.dga-input__field:disabled) :is(.dga-input__field, .dga-input__icon, .dga-input__affix) { color: var(--dga-text-default-disabled); cursor: not-allowed; }
+/* ::placeholder cannot sit inside :is(), so it gets its own rule. */
+.dga-input__field:disabled::placeholder { color: var(--dga-text-default-disabled); }
+
+/* ---------- helper text ---------- */
+.dga-helper-text {
+  display: flex;
+  align-items: center;
+  gap: var(--dga-spacing-md);
+  margin: 0;
+  padding-block: var(--dga-spacing-xs);
+  color: var(--dga-text-primary-paragraph);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-sm-font-size);
+  line-height: var(--dga-text-sm-line-height);
+  font-weight: var(--dga-font-weight-regular);
+}
+.dga-helper-text--sm { font-size: var(--dga-text-xs-font-size); line-height: var(--dga-text-xs-line-height); }
+.dga-helper-text--error { color: var(--dga-text-error); }
+.dga-helper-text--success { color: var(--dga-text-success); }
+.dga-helper-text--disabled, .dga-field:has(.dga-input__field:disabled) .dga-helper-text { color: var(--dga-text-default-disabled); }
+.dga-helper-text__icon { display: inline-flex; flex: none; }
+.dga-helper-text__icon > svg { inline-size: 20px; block-size: 20px; }
+
+/* ---------- dark mode ----------
+ * Rest border: Foundations field-border-default passes in dark (3.04:1), so it is used there.
+ * Error border: field-border-error is 2.21:1 on the dark field, text-error (5.22:1) is used instead.
+ * Only the private base variables change, so error, read-only and disabled rules still win. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dga-input { --_bd-rest: var(--dga-field-border-default); --_err: var(--dga-text-error); }
+  :root:not([data-theme="light"]) .dga-label__required { color: var(--dga-text-error); }
+  :root:not([data-theme="light"]) .dga-input--darker { --_bd: var(--dga-field-border-default); }
+}
+:root[data-theme="dark"] .dga-input { --_bd-rest: var(--dga-field-border-default); --_err: var(--dga-text-error); }
+:root[data-theme="dark"] .dga-label__required { color: var(--dga-text-error); }
+/* Darker style: field-background-darker equals background-card in dark (Neutral/800), so the field
+ * would vanish on a card. It keeps the field-border-default boundary in dark mode. */
+:root[data-theme="dark"] .dga-input--darker { --_bd: var(--dga-field-border-default); }
+
+@media (prefers-reduced-motion: reduce) {
+  .dga-input::after { transition: none; }
+}
+@media (forced-colors: active) {
+  .dga-input:focus-within { outline: 2px solid Highlight; }
+}

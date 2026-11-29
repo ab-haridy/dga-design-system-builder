@@ -1,0 +1,24 @@
+/* DGA tokens for Tailwind 4, shared by every stack that uses Tailwind.
+ * Import it right after Tailwind in the project's entry stylesheet:
+ *   @import "tailwindcss";
+ *   @import "<path>/dga/css/dga-tailwind.css";
+ * The values are dga.css variables, so dga.css must be loaded on the page too.
+ *
+ * Utilities then follow the design system, dark mode and screen size:
+ *   bg-dga-card  text-dga-display  border-dga-neutral  font-sans  rounded-dga-md
+ * Any other token works as an arbitrary value: bg-(--dga-background-primary-50)
+ */
+@theme inline {
+  --font-sans: var(--dga-font-family-text);
+  --color-dga-body: var(--dga-background-body);
+  --color-dga-card: var(--dga-background-card);
+  --color-dga-primary: var(--dga-background-primary);
+  --color-dga-default: var(--dga-text-default);
+  --color-dga-display: var(--dga-text-display);
+  --color-dga-paragraph: var(--dga-text-primary-paragraph);
+  --color-dga-muted: var(--dga-text-secondary-paragraph);
+  --color-dga-neutral: var(--dga-border-neutral-primary);
+  --radius-dga-sm: var(--dga-radius-sm);
+  --radius-dga-md: var(--dga-radius-md);
+  --radius-dga-lg: var(--dga-radius-lg);
+}

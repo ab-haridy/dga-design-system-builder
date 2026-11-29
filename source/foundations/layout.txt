@@ -1,0 +1,31 @@
+# collection: Containers
+# modes: Value
+container-max-width-desktop|{Spacing/320 (1,280px)}
+container-padding-desktop|{Spacing/8 (32px)}
+container-padding-mobile|{Spacing/4 (16px)}
+
+# collection: Widths
+# modes: Mode 1
+Width/width-xxs|{Spacing/80 (320px)}
+Width/width-sm|{Spacing/120 (480px)}
+Width/width-lg|{Spacing/160 (640px)}
+Width/width-xl|{Spacing/192 (768px)}
+Width/width-2xl|{Spacing/256 (1,024px)}
+Width/width-3xl|{Spacing/320 (1,280px)}
+Width/width-4xl|{Spacing/360 (1,440px)}
+Width/width-5xl|{Spacing/400 (1,600px)}
+Width/width-6xl|{Spacing/480 (1,920px)}
+Width/width-md|{Spacing/140 (560px)}
+Max Width/paragraph-max-width|{Spacing/180 (720px)}
+Width/width-xs|{Spacing/96 (384px)}
+
+# collection: Radius
+# modes: Desktop|Tablet|Mobile
+Components/card-radius|{Spacing/4 (16px)}|{Spacing/4 (16px)}|{Spacing/4 (16px)}
+Radius/radius-none|{Radius/radius-0}|{Radius/radius-0}|{Radius/radius-0}
+Radius/radius-xs|{Radius/radius-2}|{Radius/radius-2}|{Radius/radius-2}
+Radius/radius-sm|{Radius/radius-4}|{Radius/radius-4}|{Radius/radius-4}
+Radius/radius-md|{Radius/radius-8}|{Radius/radius-8}|{Radius/radius-8}
+Radius/radius-lg|{Radius/radius-16}|{Radius/radius-16}|{Radius/radius-16}
+Radius/radius-xl|{Radius/radius-24}|{Radius/radius-24}|{Radius/radius-24}
+Radius/radius-full|{Radius/radius-9999}|{Radius/radius-9999}|{Radius/radius-9999}

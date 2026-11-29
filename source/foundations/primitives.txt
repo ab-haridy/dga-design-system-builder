@@ -1,0 +1,179 @@
+# collection: Primitives
+# modes: Values
+Colors/Base/white|#ffffff
+Colors/Base/black|#161616
+Colors/Neutral/25|#fcfcfd
+Colors/Neutral/50|#f9fafb
+Colors/Neutral/100|#f3f4f6
+Colors/Neutral/200|#e5e7eb
+Colors/Neutral/300|#d2d6db
+Colors/Neutral/400|#9da4ae
+Colors/Neutral/500|#6c737f
+Colors/Neutral/600|#4d5761
+Colors/Neutral/700|#384250
+Colors/Neutral/800|#1f2a37
+Colors/Neutral/900|#111927
+Colors/Neutral/950|#0d121c
+Colors/Primary-SA-Flag/25|#f7fdf9
+Colors/Primary-SA-Flag/50|#f3fcf6
+Colors/Primary-SA-Flag/100|#dff6e7
+Colors/Primary-SA-Flag/200|#b8eacb
+Colors/Primary-SA-Flag/300|#88d8ad
+Colors/Primary-SA-Flag/400|#54c08a
+Colors/Primary-SA-Flag/500|#25935f
+Colors/Primary-SA-Flag/600-primary|#1b8354
+Colors/Primary-SA-Flag/700|#166a45
+Colors/Primary-SA-Flag/800|#14573a
+Colors/Primary-SA-Flag/900|#104631
+Colors/Primary-SA-Flag/950|#092a1e
+Colors/Red/25|#fffbfa
+Colors/Red/50|#fef3f2
+Colors/Red/100|#fee4e2
+Colors/Red/200|#fecdca
+Colors/Red/300|#fda29b
+Colors/Red/400|#f97066
+Colors/Red/500|#f04438
+Colors/Red/600|#d92d20
+Colors/Red/700|#b42318
+Colors/Red/800|#912018
+Colors/Red/900|#7a271a
+Colors/Red/950|#55160c
+Colors/Yellow/25|#fffcf5
+Colors/Yellow/50|#fffaeb
+Colors/Yellow/100|#fef0c7
+Colors/Yellow/200|#fedf89
+Colors/Yellow/300|#fec84b
+Colors/Yellow/400|#fdb022
+Colors/Yellow/500|#f79009
+Colors/Yellow/600|#dc6803
+Colors/Yellow/700|#b54708
+Colors/Yellow/800|#93370d
+Colors/Yellow/900|#7a2e0e
+Colors/Yellow/950|#4e1d09
+Colors/Green/25|#f6fef9
+Colors/Green/50|#ecfdf3
+Colors/Green/100|#dcfae6
+Colors/Green/200|#abefc6
+Colors/Green/300|#75e0a7
+Colors/Green/400|#47cd89
+Colors/Green/500|#17b26a
+Colors/Green/600|#079455
+Colors/Green/700|#067647
+Colors/Green/800|#085d3a
+Colors/Green/900|#074d31
+Colors/Green/950|#053321
+Colors/Blue/25|#f5faff
+Colors/Blue/50|#eff8ff
+Colors/Blue/100|#d1e9ff
+Colors/Blue/200|#b2ddff
+Colors/Blue/300|#84caff
+Colors/Blue/400|#53b1fd
+Colors/Blue/500|#2e90fa
+Colors/Blue/600|#1570ef
+Colors/Blue/700|#175cd3
+Colors/Blue/800|#1849a9
+Colors/Blue/900|#194185
+Colors/Blue/950|#102a56
+Colors/Alpha/alpha-white-10|#ffffff1a
+Colors/Alpha/alpha-white-20|#ffffff33
+Colors/Alpha/alpha-white-30|#ffffff4d
+Colors/Alpha/alpha-white-40|#ffffff66
+Colors/Alpha/alpha-white-50|#ffffff80
+Colors/Alpha/alpha-white-60|#ffffff99
+Colors/Alpha/alpha-white-70|#ffffffb2
+Colors/Alpha/alpha-white-80|#ffffffcc
+Colors/Alpha/alpha-white-90|#ffffffe5
+Colors/Alpha/alpha-white-100|#ffffff
+Colors/Alpha/alpha-black-10|#1616161a
+Colors/Alpha/alpha-black-20|#16161633
+Colors/Alpha/alpha-black-30|#1616164d
+Colors/Alpha/alpha-black-40|#16161666
+Colors/Alpha/alpha-black-50|#16161680
+Colors/Alpha/alpha-black-60|#16161699
+Colors/Alpha/alpha-black-70|#161616b2
+Colors/Alpha/alpha-black-80|#161616cc
+Colors/Alpha/alpha-black-90|#161616e5
+Colors/Alpha/alpha-black-100|#161616
+Spacing/0 (0px)|0
+Spacing/0․5 (2px)|2
+Spacing/1 (4px)|4
+Spacing/2 (8px)|8
+Spacing/3 (12px)|12
+Spacing/4 (16px)|16
+Spacing/5 (20px)|20
+Spacing/6 (24px)|24
+Spacing/8 (32px)|32
+Spacing/10 (40px)|40
+Spacing/12 (48px)|48
+Spacing/16 (64px)|64
+Spacing/20 (80px)|80
+Spacing/24 (96px)|96
+Spacing/32 (128px)|128
+Spacing/40 (160px)|160
+Spacing/48 (192px)|192
+Spacing/56 (224px)|224
+Spacing/64 (256px)|256
+Spacing/96 (384px)|384
+Spacing/80 (320px)|320
+Spacing/120 (480px)|480
+Spacing/160 (640px)|640
+Spacing/192 (768px)|768
+Spacing/256 (1,024px)|1024
+Spacing/320 (1,280px)|1280
+Spacing/360 (1,440px)|1440
+Spacing/400 (1,600px)|1600
+Spacing/480 (1,920px)|1920
+Spacing/1․5 (6px)|6
+Spacing/140 (560px)|560
+Spacing/180 (720px)|720
+Colors/Secondary-Gold/25|#fffef7
+Colors/Secondary-Gold/50|#fffef2
+Colors/Secondary-Gold/100|#fffce6
+Colors/Secondary-Gold/200|#fcf3bd
+Colors/Secondary-Gold/300|#fae996
+Colors/Secondary-Gold/400|#f7d54d
+Colors/Secondary-Gold/500|#f5bd02
+Colors/Secondary-Gold/600-primary|#dba102
+Colors/Secondary-Gold/700|#b87b02
+Colors/Secondary-Gold/800|#945c01
+Colors/Secondary-Gold/900|#6e3c00
+Colors/Secondary-Gold/950|#472400
+Colors/Tertiary-Lavendar/25|#fefcff
+Colors/Tertiary-Lavendar/50|#f9f5fa
+Colors/Tertiary-Lavendar/100|#f2e9f5
+Colors/Tertiary-Lavendar/200|#e1cce8
+Colors/Tertiary-Lavendar/300|#ccadd9
+Colors/Tertiary-Lavendar/400|#a57bba
+Colors/Tertiary-Lavendar/500-primary|#80519f
+Colors/Tertiary-Lavendar/600|#6d428f
+Colors/Tertiary-Lavendar/700|#532d75
+Colors/Tertiary-Lavendar/800|#3d1d5e
+Colors/Tertiary-Lavendar/900|#281047
+Colors/Tertiary-Lavendar/950|#16072e
+Colors/Alpha/alpha-white-0|#ffffff00
+Colors/Alpha/alpha-black-0|#16161600
+Radius/radius-0|0
+Radius/radius-2|2
+Radius/radius-4|4
+Radius/radius-8|8
+Radius/radius-16|16
+Radius/radius-24|24
+Radius/radius-9999|9999
+Colors/Alpha/alpha-600-primary-100|{Colors/Primary-SA-Flag/600-primary}
+Colors/Alpha/alpha-600-primary-90|#1b8354e5
+Colors/Alpha/alpha-600-primary-80|#1b8354cc
+Colors/Alpha/alpha-600-primary-70|#1b8354b2
+Colors/Alpha/alpha-600-primary-60|#1b835499
+Colors/Alpha/alpha-600-primary-50|#1b835480
+Colors/Alpha/alpha-600-primary-40|#1b835466
+Colors/Alpha/alpha-600-primary-30|#1b83544d
+Colors/Alpha/alpha-600-primary-20|#1b835433
+Colors/Alpha/alpha-600-primary-10|#1b83541a
+Colors/Alpha/Alpha-yellow-10|#dc68031a
+Colors/Alpha/Alpha-yellow-20|#dc680333
+Colors/Alpha/alpha-red-10|#d92d201a
+Colors/Alpha/alpha-red-20|#d92d2033
+Colors/Alpha/alpha-blue-10|#1570ef1a
+Colors/Alpha/alpha-blue-20|#1570ef33
+Colors/Alpha/alpha-green-10|#0794551a
+Colors/Alpha/alpha-green-20|#07945533

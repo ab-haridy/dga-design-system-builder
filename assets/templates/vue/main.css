@@ -1,0 +1,8 @@
+/* Loaded after dga.css (see main.ts), so project rules can build on it. */
+html, body { margin: 0; }
+body {
+  background: var(--dga-background-body);
+  color: var(--dga-text-default);
+  font-family: var(--dga-font-family-text);
+}
+#app { display: flex; flex-direction: column; min-height: 100vh; }

@@ -1,0 +1,65 @@
+<header class="dga-header dga-header--divider is-enhanced" [class.is-open]="menuOpen()" (keydown.escape)="menuOpen.set(false); toggle.focus()">
+  <div class="dga-header__inner">
+    <a class="dga-header__logo site-name" href="/">{{ siteName }}</a>
+    <nav class="dga-header__nav" id="main-nav" aria-label="القائمة الرئيسية">
+      <ul>
+        <li><a class="dga-header__item" href="/" aria-current="page">الرئيسية</a></li>
+        <li><a class="dga-header__item" href="#services">الخدمات</a></li>
+        <li><a class="dga-header__item" href="#about">عن الجهة</a></li>
+        <li><a class="dga-header__item" href="#contact">تواصل معنا</a></li>
+      </ul>
+    </nav>
+    <ul class="dga-header__actions">
+      <li>
+        <button #toggle class="dga-header__item dga-header__item--icon dga-header__toggle" type="button"
+                aria-controls="main-nav" aria-label="القائمة" [attr.aria-expanded]="menuOpen()"
+                (click)="menuOpen.set(!menuOpen())">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+        </button>
+      </li>
+    </ul>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">مرحبًا بك في {{ siteName }}</h1>
+    <p>خدمات إلكترونية سهلة ومتاحة للجميع، مبنية وفق معايير هيئة الحكومة الرقمية.</p>
+    <div class="actions">
+      <a class="dga-btn dga-btn--primary" href="#services">تصفح الخدمات</a>
+      <a class="dga-btn dga-btn--secondary-outline" href="#about">تعرّف علينا</a>
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <h2 id="services-title" class="dga-card__title section-title">الخدمات</h2>
+    <div class="cards">
+      @for (s of services; track s.title) {
+        <article class="dga-card dga-card--shadow">
+          <div class="dga-card__body">
+            <h3 class="dga-card__title"><a href="#services">{{ s.title }}</a></h3>
+            <p class="dga-card__description">{{ s.text }}</p>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <div class="dga-alert dga-alert--info" role="status" id="about">
+    <div class="dga-alert__body">
+      <p class="dga-alert__title">صفحة تجريبية</p>
+      <p class="dga-alert__text">كل المكونات المتاحة في <a class="dga-link dga-link--inline" href="/dga/dga-demo.html">صفحة العرض</a>.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="dga-footer" id="contact">
+  <div class="dga-footer__inner">
+    <div class="dga-footer__bottom">
+      <div class="dga-footer__meta">
+        <ul class="dga-footer__links"><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">شروط الاستخدام</a></li></ul>
+        <p class="dga-footer__copyright">جميع الحقوق محفوظة © {{ year }} {{ siteName }}</p>
+      </div>
+    </div>
+  </div>
+</footer>

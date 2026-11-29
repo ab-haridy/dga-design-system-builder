@@ -1,0 +1,114 @@
+/* Inline Alert and Notification — Platforms Code "Inline Alert" and "Notification". Spec: references/components/alert.md
+ * Inline alert (inside the page content, next to what it is about):
+ *   <div class="dga-alert dga-alert--success" role="status">
+ *     <span class="dga-alert__icon" aria-hidden="true"><svg>…</svg></span>
+ *     <div class="dga-alert__body"><p class="dga-alert__title">…</p><p class="dga-alert__text">…</p>
+ *       <div class="dga-alert__actions">…buttons…</div></div>
+ *     <button class="dga-btn dga-btn--subtle dga-btn--sm dga-btn--icon dga-alert__close" aria-label="إغلاق">…</button>
+ *   </div>
+ *   Types: --neutral (default) --info --success --warning --error.  --filled: tinted background (Figma "Background Color = Color").
+ * Notification (full-width banner at the top of the page or a section):
+ *   <div class="dga-notification dga-notification--warning" role="status"> <span class="dga-notification__icon">…</span>
+ *     <p class="dga-notification__text"><strong>…</strong> …</p> <button class="… dga-notification__close">…</button></div>
+ *   Types: --neutral (default) --info --success --warning --critical */
+
+/* ---------- inline alert ---------- */
+.dga-alert {
+  --_accent: var(--dga-background-neutral-200);
+  --_icon: var(--dga-icon-neutral);
+  --_bg: var(--dga-background-notification-white);
+  --_bd: var(--dga-border-neutral-primary);
+
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--dga-spacing-lg);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-block: var(--dga-spacing-xl);
+  padding-inline: var(--dga-spacing-3xl);
+  border: 1px solid var(--_bd);
+  border-radius: var(--dga-radius-md);
+  background: var(--_bg);
+  overflow: hidden;
+  color: var(--dga-text-primary-paragraph);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+}
+/* 8px colored strip on the inline-start edge (the right edge in RTL). */
+.dga-alert::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: 8px;
+  background: var(--_accent);
+}
+.dga-alert__icon { display: inline-flex; flex: none; color: var(--_icon); }
+.dga-alert__icon > svg { inline-size: 24px; block-size: 24px; }
+.dga-alert__body { flex: 1; min-inline-size: 0; display: flex; flex-direction: column; gap: var(--dga-spacing-xs); }
+.dga-alert__title { margin: 0; color: var(--dga-text-display); font-weight: var(--dga-font-weight-semibold); }
+.dga-alert__text { margin: 0; }
+.dga-alert__actions { display: flex; flex-wrap: wrap; gap: var(--dga-spacing-md); margin-block-start: var(--dga-spacing-md); }
+.dga-alert__close { flex: none; margin-block-start: -2px; margin-inline-end: calc(-1 * var(--dga-spacing-md)); }
+
+.dga-alert--info    { --_accent: var(--dga-background-info);    --_icon: var(--dga-icon-info); }
+.dga-alert--success { --_accent: var(--dga-background-success); --_icon: var(--dga-icon-success); }
+.dga-alert--warning { --_accent: var(--dga-background-warning); --_icon: var(--dga-icon-warning); }
+.dga-alert--error   { --_accent: var(--dga-background-error);   --_icon: var(--dga-icon-error); }
+
+.dga-alert--filled.dga-alert--info    { --_bg: var(--dga-background-info-25);    --_bd: var(--dga-border-info-light);    --_accent: var(--dga-colors-blue-400); }
+.dga-alert--filled.dga-alert--success { --_bg: var(--dga-background-success-25); --_bd: var(--dga-border-success-light); --_accent: var(--dga-colors-green-400); }
+.dga-alert--filled.dga-alert--warning { --_bg: var(--dga-background-warning-25); --_bd: var(--dga-border-warning-light); --_accent: var(--dga-background-warning); }
+.dga-alert--filled.dga-alert--error   { --_bg: var(--dga-background-error-25);   --_bd: var(--dga-border-error-light);   --_accent: var(--dga-colors-red-400); }
+
+/* Mobile (Figma "Mobile = True"): the strip moves to the top and the content stacks. */
+@media (max-width: 599px) {
+  .dga-alert { flex-direction: column; gap: var(--dga-spacing-xl); padding: var(--dga-spacing-xl); padding-block-start: calc(var(--dga-spacing-xl) + 8px); }
+  .dga-alert::before { inset-inline: 0; inset-block-end: auto; inline-size: auto; block-size: 8px; }
+  .dga-alert__close { position: absolute; inset-block-start: calc(var(--dga-spacing-md) + 8px); inset-inline-end: var(--dga-spacing-xl); margin: 0; }
+  .dga-alert__actions { flex-direction: column; align-items: stretch; }
+}
+
+/* ---------- notification banner ---------- */
+.dga-notification {
+  --_fg: var(--dga-text-primary-paragraph);
+  --_bg: var(--dga-background-neutral-50);
+  --_bd: var(--dga-background-black);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dga-notification-gap);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding-block: var(--dga-notification-alert-v-padding);
+  padding-inline: var(--dga-notification-alert-h-padding);
+  border-block-end: 2px solid var(--_bd);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+}
+.dga-notification__icon { display: inline-flex; flex: none; }
+.dga-notification__icon > svg { inline-size: 20px; block-size: 20px; }
+.dga-notification__text { margin: 0; flex: 0 1 auto; }
+.dga-notification__text strong { font-weight: var(--dga-font-weight-semibold); }
+.dga-notification__text a { color: inherit; font-weight: var(--dga-font-weight-medium); text-decoration: underline; text-underline-offset: 3px; }
+.dga-notification__close { flex: none; margin-inline-start: auto; color: inherit; }
+.dga-notification:has(.dga-notification__close) .dga-notification__icon { margin-inline-start: auto; }
+
+.dga-notification--info     { --_fg: var(--dga-text-info);    --_bg: var(--dga-background-info-50);    --_bd: var(--dga-background-info); }
+.dga-notification--success  { --_fg: var(--dga-text-success); --_bg: var(--dga-background-success-50); --_bd: var(--dga-background-success); }
+.dga-notification--warning  { --_fg: var(--dga-text-warning); --_bg: var(--dga-background-warning-50); --_bd: var(--dga-background-warning); }
+.dga-notification--critical { --_fg: var(--dga-text-error);   --_bg: var(--dga-background-error-50);   --_bd: var(--dga-background-error); }
+
+@media (max-width: 599px) {
+  .dga-notification { justify-content: flex-start; align-items: flex-start; padding-inline: var(--dga-spacing-xl); }
+}
+
+@media (forced-colors: active) {
+  .dga-alert::before { background: CanvasText; }
+}

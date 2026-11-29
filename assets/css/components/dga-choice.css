@@ -1,0 +1,176 @@
+/* Checkbox, Radio and Switch — Platforms Code "Checkbox", "Radio" and "Switch". Spec: references/components/choice.md
+ * Native inputs restyled with appearance: none, so keyboard, forms and screen readers work without JS.
+ *   <label class="dga-choice"><input type="checkbox" class="dga-checkbox"> <span class="dga-choice__text">أوافق</span></label>
+ *   <label class="dga-choice"><input type="radio" name="g" class="dga-radio"> <span class="dga-choice__text">نعم</span></label>
+ *   <label class="dga-choice"><input type="checkbox" role="switch" class="dga-switch"> <span class="dga-choice__text">الإشعارات</span></label>
+ * Style:  default Primary (brand green when on)  --neutral (black when on)
+ * Checkbox sizes: default 24px  --sm 20px  --xs 16px */
+
+/* ---------- label wrapper ---------- */
+.dga-choice {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--dga-spacing-xl);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+  color: var(--dga-text-display);
+  cursor: pointer;
+}
+.dga-choice__text { display: flex; flex-direction: column; gap: var(--dga-control-vertical-gap); }
+.dga-choice__text .dga-helper-text { padding-block: 0; }
+.dga-choice:has(:disabled) { color: var(--dga-text-default-disabled); cursor: not-allowed; }
+.dga-choice:has(:disabled) .dga-helper-text { color: var(--dga-text-default-disabled); }
+/* A group of options: <fieldset class="dga-choice-group"><legend>… */
+.dga-choice-group { display: flex; flex-direction: column; gap: var(--dga-spacing-lg); margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+.dga-choice-group > legend {
+  padding: 0;
+  margin-block-end: var(--dga-spacing-md);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+  color: var(--dga-field-text-label);
+}
+
+/* ---------- shared control box ---------- */
+.dga-checkbox, .dga-radio, .dga-switch {
+  --_on: var(--dga-control-primary-checked);
+  --_on-active: var(--dga-control-primary-hovered);
+  --_off: var(--dga-control-neutral-checked);
+  --_knob-on: var(--dga-icon-oncolor);
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  box-sizing: border-box;
+  margin: 0;
+  border: 1px solid var(--dga-control-border);
+  background-color: var(--dga-background-card);
+  cursor: inherit;
+  transition: background-color 120ms ease, border-color 120ms ease, box-shadow 120ms ease;
+}
+.dga-checkbox--neutral, .dga-radio--neutral, .dga-switch--neutral {
+  --_on: var(--dga-control-neutral-checked);
+  --_on-active: var(--dga-control-neutral-hovered);
+}
+/* Hover ripple: a soft circle behind the control (Figma "Hovered"). */
+.dga-checkbox:not(:disabled):hover, .dga-radio:not(:disabled):hover { box-shadow: 0 0 0 8px var(--dga-control-ripple-effect); }
+.dga-checkbox:focus-visible, .dga-radio:focus-visible, .dga-switch:focus-visible {
+  outline: 2px solid var(--dga-control-neutral-focused);
+  outline-offset: 2px;
+}
+
+/* ---------- checkbox ---------- */
+.dga-checkbox {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: var(--dga-radius-xs);
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+}
+.dga-checkbox--sm { inline-size: 20px; block-size: 20px; background-size: 14px 14px; margin-block-start: 2px; }
+.dga-checkbox--xs { inline-size: 16px; block-size: 16px; background-size: 12px 12px; margin-block-start: 4px; }
+.dga-checkbox:not(:disabled):active:not(:checked) { background-color: var(--dga-control-pressed); }
+.dga-checkbox:checked, .dga-checkbox:indeterminate { background-color: var(--_on); border-color: var(--_on); }
+.dga-checkbox:not(:disabled):active:checked { background-color: var(--_on-active); border-color: var(--_on-active); }
+/* The mark is white on the "on" color in both themes. */
+.dga-checkbox:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+.dga-checkbox:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+.dga-checkbox:disabled { border-color: var(--dga-border-disabled); background-color: var(--dga-background-disabled); }
+.dga-checkbox:disabled:checked, .dga-checkbox:disabled:indeterminate { border-color: var(--dga-background-disabled); background-color: var(--dga-background-disabled); }
+/* Read-only (aria-readonly="true"): transparent box, neutral mark. Block changes in JS or on the server. */
+.dga-checkbox[aria-readonly="true"]:checked {
+  background-color: transparent;
+  border-color: var(--dga-control-border);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%236c737f' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+
+/* ---------- radio ---------- */
+.dga-radio {
+  inline-size: 24px;
+  block-size: 24px;
+  border-radius: var(--dga-radius-full);
+}
+.dga-radio:not(:disabled):active:not(:checked) { background-color: var(--dga-control-pressed); }
+.dga-radio:checked {
+  border-color: var(--_on);
+  background-image: radial-gradient(circle, var(--_on) 0 6.5px, transparent 7px);
+}
+.dga-radio:disabled { border-color: var(--dga-global-control-disabled); }
+.dga-radio:disabled:checked { background-image: radial-gradient(circle, var(--dga-global-control-disabled) 0 6.5px, transparent 7px); }
+
+/* ---------- switch: <input type="checkbox" role="switch" class="dga-switch"> ---------- */
+.dga-switch {
+  position: relative;
+  inline-size: 48px;
+  block-size: 24px;
+  border: 0;
+  border-radius: var(--dga-radius-full);
+  background-color: var(--dga-background-white);
+  box-shadow: inset 0 0 0 1px var(--_off);
+}
+.dga-switch::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-start: 4px;
+  inline-size: 16px;
+  block-size: 16px;
+  border-radius: var(--dga-radius-full);
+  background: var(--_off);
+  transition: inset-inline-start 200ms ease, background-color 120ms ease;
+}
+.dga-switch:not(:disabled):hover { box-shadow: inset 0 0 0 1px var(--dga-control-neutral-hovered), 0 0 0 4px var(--dga-control-ripple-effect); }
+.dga-switch:not(:disabled):hover::before { background: var(--dga-control-neutral-hovered); }
+.dga-switch:checked { background-color: var(--_on); box-shadow: none; }
+.dga-switch:checked::before { inset-inline-start: 28px; background: var(--_knob-on); }
+.dga-switch:not(:disabled):checked:hover { background-color: var(--_on-active); box-shadow: 0 0 0 4px var(--dga-control-ripple-effect); }
+.dga-switch:not(:disabled):checked:hover::before { background: var(--_knob-on); }
+.dga-switch:disabled { box-shadow: inset 0 0 0 1px var(--dga-global-control-disabled); }
+.dga-switch:disabled::before { background: var(--dga-global-control-disabled); }
+.dga-switch:disabled:checked { background-color: var(--dga-global-control-disabled); box-shadow: none; }
+.dga-switch:disabled:checked::before { background: var(--dga-control-icon-disabled); }
+
+/* ---------- dark-mode contrast substitutions (references/accessibility-rtl.md#contrast) ----------
+ * Foundations control-neutral-checked is Neutral/600 in dark: 2.55:1 on the switch track and 1.97:1 on a card.
+ * The off switch uses control-border instead; the Neutral style "on" color uses icon-default (white),
+ * so the checkbox mark and the switch knob switch to the card color to stay visible. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) :is(.dga-checkbox, .dga-radio, .dga-switch) { --_off: var(--dga-control-border); }
+  :root:not([data-theme="light"]) :is(.dga-checkbox--neutral, .dga-radio--neutral, .dga-switch--neutral) {
+    --_on: var(--dga-icon-default);
+    --_on-active: var(--dga-control-neutral-hovered);
+    --_knob-on: var(--dga-background-card);
+  }
+  :root:not([data-theme="light"]) .dga-checkbox--neutral:checked {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%231f2a37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  }
+  :root:not([data-theme="light"]) .dga-checkbox--neutral:indeterminate {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' fill='none' stroke='%231f2a37' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+  }
+}
+:root[data-theme="dark"] :is(.dga-checkbox, .dga-radio, .dga-switch) { --_off: var(--dga-control-border); }
+:root[data-theme="dark"] :is(.dga-checkbox--neutral, .dga-radio--neutral, .dga-switch--neutral) {
+  --_on: var(--dga-icon-default);
+  --_on-active: var(--dga-control-neutral-hovered);
+  --_knob-on: var(--dga-background-card);
+}
+:root[data-theme="dark"] .dga-checkbox--neutral:checked {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%231f2a37' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+}
+:root[data-theme="dark"] .dga-checkbox--neutral:indeterminate {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8h8' fill='none' stroke='%231f2a37' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E");
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dga-checkbox, .dga-radio, .dga-switch, .dga-switch::before { transition: none; }
+}
+@media (forced-colors: active) {
+  .dga-checkbox, .dga-radio, .dga-switch { border: 1px solid CanvasText; }
+  .dga-checkbox:checked, .dga-radio:checked, .dga-switch:checked { background-color: Highlight; }
+  .dga-switch::before { background: CanvasText; }
+}

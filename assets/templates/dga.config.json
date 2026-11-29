@@ -1,0 +1,15 @@
+{
+  "$comment": "Written by dga-design-system-builder. The skill reads it on the next run to report only what changed. Do not edit by hand.",
+  "generator": "dga-design-system-builder",
+  "generatorVersion": "{{version}}",
+  "tokensVersion": "{{version}}",
+  "source": "https://github.com/ab-haridy/dga-design-system-builder",
+  "stack": "{{stack}}",
+  "mode": "{{new|existing}}",
+  "prefix": "dga-",
+  "installedAt": "{{date}}",
+  "updatedAt": "{{date}}",
+  "components": [],
+  "files": [],
+  "phasesApplied": []
+}

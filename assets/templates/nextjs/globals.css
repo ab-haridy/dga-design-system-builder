@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "../public/dga/css/dga-tailwind.css";
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--dga-background-body);
+  color: var(--dga-text-default);
+  font-family: var(--dga-font-family-text);
+}

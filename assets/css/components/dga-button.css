@@ -1,0 +1,198 @@
+/* Button — Platforms Code "Button" component. Spec: references/components/button.md
+ * Markup: <button class="dga-btn dga-btn--primary">نص</button>  (also works on <a>)
+ * Styles:  --primary (default) --neutral --secondary-solid --secondary-outline --subtle --transparent
+ * Sizes:   --lg (default, 40px) --md (32px) --sm (24px)
+ * Flags:   --destructive  --on-color (on dark/brand backgrounds)  --icon (icon only, needs aria-label)
+ * States:  :hover :active :focus-visible :disabled / [aria-disabled="true"]  selected: [aria-pressed="true"] or .is-selected */
+
+.dga-btn {
+  --_bg: var(--dga-button-background-primary-default);
+  --_bg-hover: var(--dga-button-background-primary-hovered);
+  --_bg-active: var(--dga-button-background-primary-pressed);
+  --_bg-selected: var(--dga-button-background-primary-selected);
+  --_fg: var(--dga-text-oncolor-primary);
+  --_fg-hover: var(--_fg);
+  --_fg-active: var(--_fg);
+  --_fg-selected: var(--_fg);
+  --_bd: transparent;
+  --_bd-hover: var(--_bd);
+  --_ring: var(--dga-border-black);
+  --_bg-disabled: var(--dga-background-disabled);
+  --_fg-disabled: var(--dga-text-default-disabled);
+  --_bd-disabled: transparent;
+  --_icon: 24px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dga-buttons-lg-gap);
+  box-sizing: border-box;
+  block-size: 40px;
+  min-inline-size: 40px;
+  padding-block: 0;
+  padding-inline: var(--dga-buttons-lg-padding);
+  margin: 0;
+  border: 0;
+  border-radius: var(--dga-radius-sm);
+  background: var(--_bg);
+  color: var(--_fg);
+  box-shadow: inset 0 0 0 1px var(--_bd);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+  font-weight: var(--dga-font-weight-medium);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+}
+
+.dga-btn:hover { background: var(--_bg-hover); color: var(--_fg-hover); box-shadow: inset 0 0 0 1px var(--_bd-hover); }
+.dga-btn:active { background: var(--_bg-active); color: var(--_fg-active); }
+.dga-btn[aria-pressed="true"], .dga-btn.is-selected { background: var(--_bg-selected); color: var(--_fg-selected); }
+/* Figma: 2px inside stroke, Border/border-black (border-white on color). */
+.dga-btn:focus-visible { outline: 2px solid var(--_ring); outline-offset: -2px; }
+.dga-btn:disabled, .dga-btn[aria-disabled="true"] {
+  background: var(--_bg-disabled);
+  color: var(--_fg-disabled);
+  box-shadow: inset 0 0 0 1px var(--_bd-disabled);
+  cursor: not-allowed;
+}
+
+.dga-btn__icon, .dga-btn > svg { inline-size: var(--_icon); block-size: var(--_icon); flex: none; }
+/* Arrows and chevrons point the reading direction: mark them so they flip in RTL. */
+[dir="rtl"] .dga-btn__icon--directional { transform: scaleX(-1); }
+
+/* ---------- sizes ---------- */
+.dga-btn--md {
+  --_icon: 20px;
+  block-size: 32px; min-inline-size: 32px;
+  gap: var(--dga-buttons-md-gap);
+  padding-inline: var(--dga-buttons-md-padding);
+  font-size: var(--dga-text-sm-font-size);
+  line-height: var(--dga-text-sm-line-height);
+}
+.dga-btn--sm {
+  --_icon: 16px;
+  block-size: 24px; min-inline-size: 24px;
+  gap: var(--dga-buttons-sm-gap);
+  padding-inline: var(--dga-buttons-sm-padding);
+  font-size: var(--dga-text-xs-font-size);
+  line-height: var(--dga-text-xs-line-height);
+}
+.dga-btn--icon { padding-inline: 0; inline-size: 40px; }
+.dga-btn--icon.dga-btn--md { inline-size: 32px; }
+.dga-btn--icon.dga-btn--sm { inline-size: 24px; }
+
+/* ---------- styles ---------- */
+.dga-btn--neutral {
+  --_bg: var(--dga-button-background-black-default);
+  --_bg-hover: var(--dga-button-background-black-hovered);
+  --_bg-active: var(--dga-button-background-black-pressed);
+  --_bg-selected: var(--dga-button-background-black-selected);
+}
+.dga-btn--secondary-solid {
+  --_bg: var(--dga-button-background-neutral-default);
+  --_bg-hover: var(--dga-button-background-neutral-pressed);
+  --_bg-active: var(--dga-button-background-neutral-pressed);
+  --_bg-selected: var(--dga-button-background-neutral-selected);
+  --_fg: var(--dga-text-default);
+}
+.dga-btn--secondary-outline {
+  --_bg: transparent;
+  --_bg-hover: var(--dga-button-background-neutral-default);
+  --_bg-active: var(--dga-button-background-neutral-pressed);
+  --_bg-selected: var(--dga-button-background-neutral-selected);
+  --_fg: var(--dga-text-default);
+  --_bd: var(--dga-border-neutral-primary);
+  --_bd-hover: var(--dga-border-neutral-secondary);
+  --_bg-disabled: transparent;
+  --_bd-disabled: var(--dga-border-neutral-secondary);
+}
+.dga-btn--subtle {
+  --_bg: transparent;
+  --_bg-hover: var(--dga-button-background-neutral-default);
+  --_bg-active: var(--dga-button-background-neutral-pressed);
+  --_bg-selected: var(--dga-button-background-neutral-selected);
+  --_fg: var(--dga-text-default);
+  --_bg-disabled: transparent;
+}
+.dga-btn--transparent {
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_bg-active: transparent;
+  --_bg-selected: transparent;
+  --_fg: var(--dga-text-default);
+  --_fg-hover: var(--dga-button-background-primary-hovered);
+  --_fg-active: var(--dga-button-background-primary-pressed);
+  --_fg-selected: var(--dga-button-background-primary-selected);
+  --_bg-disabled: transparent;
+}
+
+/* ---------- destructive ---------- */
+.dga-btn--destructive {
+  --_bg: var(--dga-button-background-danger-primary-default);
+  --_bg-hover: var(--dga-button-background-danger-primary-hovered);
+  --_bg-active: var(--dga-button-background-danger-primary-pressed);
+  --_bg-selected: var(--dga-button-background-danger-primary-selected);
+}
+.dga-btn--destructive:is(.dga-btn--secondary-solid, .dga-btn--secondary-outline, .dga-btn--subtle) {
+  --_bg-hover: var(--dga-button-background-danger-secondary-hovered);
+  --_bg-active: var(--dga-button-background-danger-secondary-pressed);
+  --_bg-selected: var(--dga-button-background-danger-secondary-selected);
+  --_fg: var(--dga-text-error);
+}
+.dga-btn--destructive.dga-btn--secondary-solid { --_bg: var(--dga-button-background-danger-secondary-default); }
+.dga-btn--destructive.dga-btn--secondary-outline { --_bg: transparent; --_bd: var(--dga-border-error-light); --_bd-hover: var(--dga-border-error-light); }
+.dga-btn--destructive.dga-btn--subtle { --_bg: transparent; }
+.dga-btn--destructive.dga-btn--transparent {
+  --_bg: transparent;
+  --_bg-hover: transparent;
+  --_bg-active: transparent;
+  --_bg-selected: transparent;
+  --_fg: var(--dga-button-background-danger-primary-default);
+  --_fg-hover: var(--dga-button-background-danger-primary-hovered);
+  --_fg-active: var(--dga-button-background-danger-primary-pressed);
+  --_fg-selected: var(--dga-button-background-danger-primary-selected);
+}
+
+/* ---------- on color (Primary and Neutral styles on brand or dark backgrounds) ---------- */
+.dga-btn--on-color:not(.dga-btn--destructive) {
+  --_bg: var(--dga-button-background-oncolor-default);
+  --_bg-hover: var(--dga-button-background-oncolor-hovered);
+  --_bg-active: var(--dga-button-background-oncolor-pressed);
+  --_bg-selected: var(--dga-button-background-oncolor-selected);
+  --_fg: var(--dga-text-default);
+}
+.dga-btn--on-color {
+  --_ring: var(--dga-border-white);
+  --_bg-disabled: var(--dga-button-background-disabled-on-color);
+  --_fg-disabled: var(--dga-text-default-oncolor-disabled);
+}
+
+/* ---------- dark-mode contrast substitutions (references/accessibility-rtl.md#contrast) ----------
+ * Foundations keeps these text colors the same in dark mode, where they fall below 4.5:1 on the
+ * dark card. Other Foundations tokens that pass are used instead. Duplicated for the OS preference
+ * and for the explicit data-theme switch. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dga-btn--transparent {
+    --_fg-hover: var(--dga-text-primary);
+    --_fg-active: var(--dga-link-primary-pressed);
+    --_fg-selected: var(--dga-icon-primary-400);
+  }
+  :root:not([data-theme="light"]) .dga-btn--destructive.dga-btn--transparent { --_fg: var(--dga-text-error); --_fg-hover: var(--dga-text-error); --_fg-active: var(--dga-text-error); --_fg-selected: var(--dga-text-error); }
+  :root:not([data-theme="light"]) .dga-btn--destructive:is(.dga-btn--secondary-solid, .dga-btn--secondary-outline, .dga-btn--subtle) { --_fg: var(--dga-tag-text-error); }
+}
+:root[data-theme="dark"] .dga-btn--transparent {
+  --_fg-hover: var(--dga-text-primary);
+  --_fg-active: var(--dga-link-primary-pressed);
+  --_fg-selected: var(--dga-icon-primary-400);
+}
+:root[data-theme="dark"] .dga-btn--destructive.dga-btn--transparent { --_fg: var(--dga-text-error); --_fg-hover: var(--dga-text-error); --_fg-active: var(--dga-text-error); --_fg-selected: var(--dga-text-error); }
+:root[data-theme="dark"] .dga-btn--destructive:is(.dga-btn--secondary-solid, .dga-btn--secondary-outline, .dga-btn--subtle) { --_fg: var(--dga-tag-text-error); }
+
+@media (forced-colors: active) {
+  .dga-btn { border: 1px solid ButtonText; }
+  .dga-btn:focus-visible { outline-color: Highlight; }
+}

@@ -1,0 +1,126 @@
+/* Tag and Status Tag — Platforms Code "Tag" and "Status Tag". Spec: references/components/tag.md
+ * Tag:        <span class="dga-tag dga-tag--success">مكتمل</span>
+ *   Styles:   --neutral (default) --success --info --warning --error --on-color
+ *   Flags:    --outline  --rounded  --icon (icon only, needs aria-label on the parent or visually hidden text)
+ *   Sizes:    default 32px  --sm 24px  --xs 20px
+ * Status:     <span class="dga-status dga-status--green"><span class="dga-status__dot"></span>نشط</span>
+ *   Colors:   --neutral (default) --green --blue --yellow --red
+ *   Variants: default subtle  --inverted  --ghost
+ *   Sizes:    default 32px  --md 24px  --sm 20px */
+
+/* ---------- tag ---------- */
+.dga-tag {
+  --_fg: var(--dga-tag-text-neutral);
+  --_bg: var(--dga-tag-background-neutral-light);
+  --_bd: var(--dga-border-neutral-secondary);
+  --_bd-outline: var(--dga-tag-border-neutral);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--dga-spacing-xs);
+  box-sizing: border-box;
+  block-size: 32px;
+  padding-inline: var(--dga-spacing-lg);
+  border: 1px solid var(--_bd);
+  border-radius: var(--dga-radius-sm);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+  font-weight: var(--dga-font-weight-medium);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.dga-tag > svg, .dga-tag__icon { inline-size: 18px; block-size: 18px; flex: none; }
+
+.dga-tag--sm { block-size: 24px; font-size: var(--dga-text-xs-font-size); line-height: var(--dga-text-xs-line-height); }
+.dga-tag--sm > svg, .dga-tag--sm .dga-tag__icon { inline-size: 14px; block-size: 14px; }
+.dga-tag--xs { block-size: 20px; font-size: var(--dga-text-2xs-font-size); line-height: var(--dga-text-2xs-line-height); font-weight: var(--dga-font-weight-semibold); }
+.dga-tag--xs > svg, .dga-tag--xs .dga-tag__icon { inline-size: 10px; block-size: 10px; }
+
+.dga-tag--rounded { border-radius: var(--dga-radius-full); }
+.dga-tag--icon { padding-inline: 0; inline-size: 32px; }
+.dga-tag--icon.dga-tag--sm { inline-size: 24px; }
+.dga-tag--icon.dga-tag--xs { inline-size: 20px; }
+
+.dga-tag--success { --_fg: var(--dga-tag-text-success); --_bg: var(--dga-tag-background-success-light); --_bd: var(--dga-tag-border-success-light); --_bd-outline: var(--dga-tag-border-success); }
+.dga-tag--info    { --_fg: var(--dga-tag-text-info);    --_bg: var(--dga-tag-background-info-light);    --_bd: var(--dga-tag-border-info-light);    --_bd-outline: var(--dga-tag-border-info); }
+.dga-tag--warning { --_fg: var(--dga-tag-text-warning); --_bg: var(--dga-tag-background-warning-light); --_bd: var(--dga-tag-border-warning-light); --_bd-outline: var(--dga-tag-border-warning); }
+.dga-tag--error   { --_fg: var(--dga-tag-text-error);   --_bg: var(--dga-tag-background-error-light);   --_bd: var(--dga-tag-border-error-light);   --_bd-outline: var(--dga-tag-border-error); }
+.dga-tag--on-color { --_fg: var(--dga-text-oncolor-primary); --_bg: var(--dga-tag-background-on-color); --_bd: transparent; --_bd-outline: var(--dga-tag-border-on-color); }
+
+.dga-tag--outline { --_bg: transparent; --_bd: var(--_bd-outline); }
+
+/* ---------- status tag ---------- */
+.dga-status {
+  --_fg: var(--dga-tag-text-neutral);
+  --_bg: var(--dga-tag-background-neutral-light);
+  --_dot: var(--dga-tag-background-neutral);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dga-spacing-md);
+  box-sizing: border-box;
+  block-size: 32px;
+  padding-inline: var(--dga-spacing-xl);
+  border-radius: var(--dga-radius-full);
+  background: var(--_bg);
+  color: var(--_fg);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+  font-weight: var(--dga-font-weight-medium);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.dga-status__dot { inline-size: 10px; block-size: 10px; flex: none; border-radius: var(--dga-radius-full); background: var(--_dot); }
+.dga-status--md { block-size: 24px; padding-inline: var(--dga-spacing-md); font-size: var(--dga-text-sm-font-size); line-height: var(--dga-text-sm-line-height); }
+.dga-status--sm { block-size: 20px; padding-inline: var(--dga-spacing-md); font-size: var(--dga-text-2xs-font-size); line-height: var(--dga-text-2xs-line-height); }
+
+.dga-status--blue   { --_fg: var(--dga-tag-text-info);    --_bg: var(--dga-tag-background-info-light);    --_dot: var(--dga-tag-icon-info); }
+.dga-status--green  { --_fg: var(--dga-tag-text-success); --_bg: var(--dga-tag-background-success-light); --_dot: var(--dga-tag-icon-success); }
+.dga-status--yellow { --_fg: var(--dga-tag-text-warning); --_bg: var(--dga-tag-background-warning-light); --_dot: var(--dga-tag-icon-warning); }
+.dga-status--red    { --_fg: var(--dga-tag-text-error);   --_bg: var(--dga-tag-background-error-light);   --_dot: var(--dga-tag-icon-error); }
+
+.dga-status--inverted { --_fg: var(--dga-text-oncolor-primary); --_dot: var(--dga-tag-dot); --_bg: var(--dga-tag-background-neutral); }
+.dga-status--inverted.dga-status--blue   { --_bg: var(--dga-tag-background-info); }
+.dga-status--inverted.dga-status--green  { --_bg: var(--dga-tag-background-success); }
+.dga-status--inverted.dga-status--yellow { --_bg: var(--dga-tag-background-warning); }
+.dga-status--inverted.dga-status--red    { --_bg: var(--dga-tag-background-error); }
+
+.dga-status--ghost { --_bg: transparent; --_fg: var(--dga-tag-text-neutral); padding-inline: 0; }
+
+/* ---------- dark-mode contrast substitutions (references/accessibility-rtl.md#contrast) ----------
+ * Outlined tags sit on the card, but Foundations keeps tag-text-* and tag-border-* dark in dark mode
+ * (1.68–1.93:1 text, 2.21–2.55:1 border). They use text-* there, for both text and border. Filled tags keep
+ * their light background in dark mode and pass as they are. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dga-tag--outline.dga-tag--success { --_fg: var(--dga-text-success); --_bd: var(--dga-text-success); }
+  :root:not([data-theme="light"]) .dga-tag--outline.dga-tag--info    { --_fg: var(--dga-text-info);    --_bd: var(--dga-text-info); }
+  :root:not([data-theme="light"]) .dga-tag--outline.dga-tag--warning { --_fg: var(--dga-text-warning); --_bd: var(--dga-text-warning); }
+  :root:not([data-theme="light"]) .dga-tag--outline.dga-tag--error   { --_fg: var(--dga-text-error);   --_bd: var(--dga-text-error); }
+}
+:root[data-theme="dark"] .dga-tag--outline.dga-tag--success { --_fg: var(--dga-text-success); --_bd: var(--dga-text-success); }
+:root[data-theme="dark"] .dga-tag--outline.dga-tag--info    { --_fg: var(--dga-text-info);    --_bd: var(--dga-text-info); }
+:root[data-theme="dark"] .dga-tag--outline.dga-tag--warning { --_fg: var(--dga-text-warning); --_bd: var(--dga-text-warning); }
+:root[data-theme="dark"] .dga-tag--outline.dga-tag--error   { --_fg: var(--dga-text-error);   --_bd: var(--dga-text-error); }
+
+/* Neutral status in dark mode (owner decision 2026-10-27): Foundations makes tag-background-neutral green
+ * (Primary/600) and tag-background-neutral-light the card color, so "neutral" read as "active" and the pill
+ * vanished. It uses neutral Foundations tokens instead: dot icon-neutral, subtle background
+ * background-neutral-200, inverted background background-neutral-300. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dga-status:not(.dga-status--blue, .dga-status--green, .dga-status--yellow, .dga-status--red) { --_dot: var(--dga-icon-neutral); }
+  :root:not([data-theme="light"]) .dga-status:not(.dga-status--blue, .dga-status--green, .dga-status--yellow, .dga-status--red, .dga-status--inverted, .dga-status--ghost) { --_bg: var(--dga-background-neutral-200); }
+  :root:not([data-theme="light"]) .dga-status--inverted:not(.dga-status--blue, .dga-status--green, .dga-status--yellow, .dga-status--red) { --_bg: var(--dga-background-neutral-300); --_dot: var(--dga-tag-dot); }
+}
+:root[data-theme="dark"] .dga-status:not(.dga-status--blue, .dga-status--green, .dga-status--yellow, .dga-status--red) { --_dot: var(--dga-icon-neutral); }
+:root[data-theme="dark"] .dga-status:not(.dga-status--blue, .dga-status--green, .dga-status--yellow, .dga-status--red, .dga-status--inverted, .dga-status--ghost) { --_bg: var(--dga-background-neutral-200); }
+:root[data-theme="dark"] .dga-status--inverted:not(.dga-status--blue, .dga-status--green, .dga-status--yellow, .dga-status--red) { --_bg: var(--dga-background-neutral-300); --_dot: var(--dga-tag-dot); }
+
+@media (forced-colors: active) {
+  .dga-tag, .dga-status { border: 1px solid CanvasText; }
+  .dga-status__dot { background: CanvasText; }
+}

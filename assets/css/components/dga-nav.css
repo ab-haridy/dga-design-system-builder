@@ -1,0 +1,166 @@
+/* Breadcrumb, Pagination and Accordion — Platforms Code "Breadcrumb", "Pagination" and "Accordions".
+ * Spec: references/components/navigation.md
+ * Breadcrumb:
+ *   <nav class="dga-breadcrumb" aria-label="مسار التنقل"><ol>
+ *     <li><a href="/">الرئيسية</a></li><li><a href="/services">الخدمات</a></li><li><span aria-current="page">تجديد الهوية</span></li>
+ *   </ol></nav>
+ * Pagination:
+ *   <nav class="dga-pagination" aria-label="الصفحات"><ul>
+ *     <li><a class="dga-pagination__arrow" href="?p=1" aria-label="الصفحة السابقة">…svg…</a></li>
+ *     <li><a href="?p=1">1</a></li><li><a href="?p=2" aria-current="page">2</a></li><li><span class="dga-pagination__gap">…</span></li> …
+ *   </ul></nav>
+ *   Sizes: default 32px  --sm 24px  --lg 40px
+ * Accordion: one <details class="dga-accordion"> per item, inside <div class="dga-accordion-group">.
+ *   Sizes: default (header padding 16)  --md (12)  --sm (8).  Flags: --leading (chevron before the title)  --flush */
+
+/* ---------- breadcrumb ---------- */
+.dga-breadcrumb ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dga-spacing-xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+}
+.dga-breadcrumb li { display: inline-flex; align-items: center; gap: var(--dga-spacing-xs); }
+/* Separator: a chevron pointing in the reading direction, drawn before every item but the first. */
+.dga-breadcrumb li + li::before {
+  content: "";
+  inline-size: 16px;
+  block-size: 16px;
+  flex: none;
+  background: var(--dga-text-default-disabled);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5L10.5 8 6 12.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M6 3.5L10.5 8 6 12.5' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+.dga-breadcrumb:dir(rtl) li + li::before { transform: scaleX(-1); }
+.dga-breadcrumb a { color: var(--dga-link-neutral); text-decoration: none; border-radius: var(--dga-radius-xs); }
+.dga-breadcrumb a:visited { color: var(--dga-link-neutral); }
+.dga-breadcrumb a:hover { color: var(--dga-link-neutral-hovered); text-decoration: underline; text-underline-offset: 3px; }
+.dga-breadcrumb a:focus-visible { outline: 2px solid var(--dga-border-black); outline-offset: 2px; }
+/* Current page: Foundations uses text-default-disabled (2.5:1 on white); the current page is not disabled,
+ * so it uses text-secondary-paragraph (4.78:1). See accessibility-rtl.md#contrast. */
+.dga-breadcrumb [aria-current="page"] { color: var(--dga-text-secondary-paragraph); }
+
+/* ---------- pagination ---------- */
+.dga-pagination ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--dga-spacing-md);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+}
+.dga-pagination li { position: relative; }
+.dga-pagination :is(a, button, .dga-pagination__gap) {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  min-inline-size: 32px;
+  block-size: 32px;
+  padding-inline: var(--dga-pagination-item-md-padding);
+  border: 0;
+  border-radius: var(--dga-radius-sm);
+  background: transparent;
+  color: var(--dga-text-default);
+  font: inherit;
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+.dga-pagination :is(a, button) { cursor: pointer; }
+.dga-pagination :is(a, button):hover { background: var(--dga-background-neutral-100); }
+.dga-pagination :is(a, button):active { background: transparent; box-shadow: inset 0 0 0 2px var(--dga-border-black); }
+.dga-pagination :is(a, button):focus-visible { outline: 2px solid var(--dga-border-black); outline-offset: -2px; }
+/* Current page: a 3px brand bar under the number. */
+.dga-pagination [aria-current="page"] { font-weight: var(--dga-font-weight-semibold); }
+.dga-pagination [aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-block-end: -1px;
+  inset-inline: 4px;
+  block-size: 3px;
+  border-radius: var(--dga-radius-full);
+  background: var(--dga-background-primary);
+}
+.dga-pagination__gap { color: var(--dga-text-secondary-paragraph); }
+.dga-pagination__arrow > svg { inline-size: 20px; block-size: 20px; }
+.dga-pagination:dir(rtl) .dga-pagination__arrow > svg { transform: scaleX(-1); }
+.dga-pagination [aria-disabled="true"] { color: var(--dga-text-default-disabled); pointer-events: none; }
+
+.dga-pagination--sm :is(a, button, .dga-pagination__gap) { min-inline-size: 24px; block-size: 24px; padding-inline: var(--dga-pagination-item-sm-padding); font-size: var(--dga-text-sm-font-size); }
+.dga-pagination--lg :is(a, button, .dga-pagination__gap) { min-inline-size: 40px; block-size: 40px; padding-inline: var(--dga-pagination-item-lg-padding); }
+
+/* ---------- accordion ---------- */
+.dga-accordion-group > .dga-accordion:last-child { border-block-end: 1px solid var(--dga-border-neutral-primary); }
+.dga-accordion {
+  --_pad-block: var(--dga-spacing-xl);
+  position: relative;
+  border-block-start: 1px solid var(--dga-border-neutral-primary);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+}
+.dga-accordion--md { --_pad-block: var(--dga-spacing-lg); }
+.dga-accordion--sm { --_pad-block: var(--dga-spacing-md); }
+.dga-accordion > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--dga-spacing-xl);
+  padding-block: var(--_pad-block);
+  padding-inline: var(--dga-spacing-xl);
+  color: var(--dga-text-default);
+  font-weight: var(--dga-font-weight-semibold);
+  list-style: none;
+  cursor: pointer;
+}
+.dga-accordion > summary::-webkit-details-marker { display: none; }
+.dga-accordion > summary::after {
+  content: "";
+  flex: none;
+  margin-inline-start: auto;
+  inline-size: 16px;
+  block-size: 16px;
+  background: var(--dga-icon-default);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6L8 10.5 12.5 6' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6L8 10.5 12.5 6' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 300ms ease-in-out;
+}
+.dga-accordion[open] > summary::after { transform: rotate(180deg); }
+.dga-accordion > summary:hover { background: var(--dga-button-background-neutral-hovered); }
+.dga-accordion > summary:active { background: var(--dga-button-background-neutral-pressed); }
+.dga-accordion > summary:focus-visible { outline: 2px solid var(--dga-border-black); outline-offset: -2px; }
+.dga-accordion__body {
+  padding-block: var(--dga-spacing-md) var(--dga-spacing-3xl);
+  padding-inline: var(--dga-spacing-xl) var(--dga-spacing-6xl);
+  color: var(--dga-text-primary-paragraph);
+  font-weight: var(--dga-font-weight-regular);
+}
+.dga-accordion__body > :first-child { margin-block-start: 0; }
+.dga-accordion__body > :last-child { margin-block-end: 0; }
+
+/* Leading: chevron before the title, body indented under the title. */
+.dga-accordion--leading > summary::after { order: -1; margin-inline-start: 0; }
+.dga-accordion--leading .dga-accordion__body { padding-inline: var(--dga-spacing-6xl) 0; }
+
+/* Flush: no side edges; the top rule stops 16px short of each side. */
+.dga-accordion--flush { border-block-start: 0; }
+.dga-accordion--flush::before {
+  content: "";
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline: var(--dga-spacing-xl);
+  block-size: 1px;
+  background: var(--dga-border-neutral-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dga-accordion > summary::after { transition: none; }
+}

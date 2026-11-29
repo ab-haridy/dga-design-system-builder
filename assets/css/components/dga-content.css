@@ -1,0 +1,167 @@
+/* Link, Divider, Avatar and Quote — Platforms Code "Link", "Divider", "Avatar" and "Quote".
+ * Spec: references/components/content.md
+ * Link:    <a class="dga-link" href="…">نص</a>   styles --primary (default) --neutral --on-color; --inline (always underlined, for links inside text); --sm
+ * Divider: <hr class="dga-divider">            colors --neutral (default) --primary --white --alpha-white; --vertical
+ * Avatar:  <span class="dga-avatar dga-avatar--40"><img src alt=""></span> | <span class="dga-avatar" role="img" aria-label="سارة">س</span>
+ *          sizes --24 --32 --40 (default) --48 --64 --80 --120; --square; --border; group: <span class="dga-avatar-group">
+ * Quote:   <figure class="dga-quote"><blockquote>…</blockquote><figcaption>…</figcaption></figure>   --filled; --sm */
+
+/* ---------- link ---------- */
+.dga-link {
+  /* Light mode. Hover and pressed use Foundations button greens: link-primary-hovered (2.26:1) and
+   * link-primary-pressed (1.68:1) are too light on white. accessibility-rtl.md#contrast. */
+  --_fg: var(--dga-link-primary);
+  --_fg-hover: var(--dga-button-background-primary-hovered);
+  --_fg-active: var(--dga-button-background-primary-pressed);
+  --_fg-visited: var(--dga-link-primary-visited);
+  --_ring: var(--dga-border-black);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dga-link-md-gap);
+  border-radius: var(--dga-radius-xs);
+  color: var(--_fg);
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-md-font-size);
+  line-height: var(--dga-text-md-line-height);
+  font-weight: var(--dga-font-weight-regular);
+  text-decoration: none;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.dga-link:visited { color: var(--_fg-visited); }
+.dga-link:hover { color: var(--_fg-hover); text-decoration: underline; }
+.dga-link:active { color: var(--_fg-active); }
+.dga-link:focus-visible { outline: 2px solid var(--_ring); outline-offset: 2px; }
+.dga-link > svg { inline-size: 20px; block-size: 20px; flex: none; }
+.dga-link:dir(rtl) > .dga-link__icon--directional { transform: scaleX(-1); }
+/* Inside a sentence a link must not rely on color alone (WCAG 1.4.1), so it stays underlined. */
+.dga-link--inline { display: inline; text-decoration: underline; font-size: inherit; line-height: inherit; }
+.dga-link--sm { gap: var(--dga-link-sm-gap); font-size: var(--dga-text-sm-font-size); line-height: var(--dga-text-sm-line-height); }
+.dga-link--sm > svg { inline-size: 16px; block-size: 16px; }
+
+.dga-link--neutral {
+  --_fg: var(--dga-link-neutral);
+  --_fg-hover: var(--dga-link-neutral-hovered);
+  /* link-neutral-pressed is 2.51:1 on white; the pressed state keeps the hover color. */
+  --_fg-active: var(--dga-link-neutral-hovered);
+  --_fg-visited: var(--dga-link-neutral-visited);
+}
+.dga-link--on-color {
+  --_fg: var(--dga-link-oncolor);
+  --_fg-hover: var(--dga-link-oncolor-hovered);
+  /* link-oncolor-pressed is 4.21:1 on the brand green; pressed keeps the hover color. */
+  --_fg-active: var(--dga-link-oncolor-hovered);
+  --_fg-visited: var(--dga-link-oncolor-visited);
+  --_ring: var(--dga-border-white);
+}
+.dga-link[aria-disabled="true"] { color: var(--dga-text-default-disabled); text-decoration: none; pointer-events: none; }
+.dga-link--on-color[aria-disabled="true"] { color: var(--dga-link-oncolor-disabled); }
+
+/* Dark mode: link-primary stays Primary/600 (3.06:1 on the dark card) and link-primary-visited is Primary/800
+ * (1.70:1). They use text-primary and text-primary-sa-flag there. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dga-link:not(.dga-link--neutral, .dga-link--on-color) {
+    --_fg: var(--dga-text-primary);
+    --_fg-hover: var(--dga-link-primary-hovered);
+    --_fg-active: var(--dga-link-primary-pressed);
+    --_fg-visited: var(--dga-text-primary-sa-flag);
+  }
+}
+:root[data-theme="dark"] .dga-link:not(.dga-link--neutral, .dga-link--on-color) {
+  --_fg: var(--dga-text-primary);
+  --_fg-hover: var(--dga-link-primary-hovered);
+  --_fg-active: var(--dga-link-primary-pressed);
+  --_fg-visited: var(--dga-text-primary-sa-flag);
+}
+
+/* ---------- divider ---------- */
+.dga-divider {
+  --_c: var(--dga-border-neutral-primary);
+  flex: none;
+  align-self: stretch;
+  block-size: 1px;
+  inline-size: auto;
+  margin: 0;
+  border: 0;
+  background: var(--_c);
+}
+.dga-divider--primary { --_c: var(--dga-border-primary); }
+.dga-divider--white { --_c: var(--dga-border-white); }
+.dga-divider--alpha-white { --_c: var(--dga-alpha-white-30); }
+.dga-divider--vertical { block-size: auto; inline-size: 1px; min-block-size: 1em; }
+
+/* ---------- avatar ---------- */
+.dga-avatar {
+  --_size: 40px;
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  box-sizing: border-box;
+  inline-size: var(--_size);
+  block-size: var(--_size);
+  border: 2px solid var(--dga-border-white);
+  border-radius: var(--dga-radius-full);
+  background: var(--dga-button-background-neutral-default);
+  color: var(--dga-text-default);
+  overflow: hidden;
+  font-family: var(--dga-font-family-text);
+  font-size: var(--dga-text-sm-font-size);
+  line-height: var(--dga-text-sm-line-height);
+  font-weight: var(--dga-font-weight-semibold);
+  text-transform: uppercase;
+}
+.dga-avatar > img { inline-size: 100%; block-size: 100%; object-fit: cover; }
+.dga-avatar > svg { inline-size: 80%; block-size: 80%; color: var(--dga-icon-neutral); }
+.dga-avatar--square { border-radius: var(--dga-radius-md); }
+.dga-avatar--border::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--dga-alpha-black-20); pointer-events: none; }
+
+.dga-avatar--24  { --_size: 24px;  font-size: var(--dga-text-2xs-font-size); line-height: var(--dga-text-2xs-line-height); font-weight: var(--dga-font-weight-bold); }
+.dga-avatar--32  { --_size: 32px;  font-size: var(--dga-text-xs-font-size);  line-height: var(--dga-text-xs-line-height); }
+.dga-avatar--48  { --_size: 48px;  font-size: var(--dga-text-md-font-size);  line-height: var(--dga-text-md-line-height); font-weight: var(--dga-font-weight-medium); }
+.dga-avatar--64  { --_size: 64px;  font-size: var(--dga-text-xl-font-size);  line-height: var(--dga-text-xl-line-height); font-weight: var(--dga-font-weight-medium); }
+.dga-avatar--80  { --_size: 80px;  font-size: var(--dga-display-sm-font-size); line-height: var(--dga-display-sm-line-height); font-weight: var(--dga-font-weight-regular); }
+.dga-avatar--120 { --_size: 120px; border-width: 4px; font-size: var(--dga-display-md-font-size); line-height: var(--dga-display-md-line-height); font-weight: var(--dga-font-weight-regular); }
+
+/* Group: overlapping avatars (Figma "Stacked"). */
+.dga-avatar-group { display: inline-flex; align-items: center; }
+.dga-avatar-group > .dga-avatar + .dga-avatar { margin-inline-start: calc(var(--_size) * -0.25); }
+.dga-avatar-group--spaced { gap: var(--dga-spacing-xs); }
+.dga-avatar-group--spaced > .dga-avatar + .dga-avatar { margin-inline-start: 0; }
+
+/* ---------- quote ---------- */
+.dga-quote {
+  display: flex;
+  flex-direction: column;
+  gap: var(--dga-spacing-6xl);
+  margin: 0;
+  padding: var(--dga-spacing-2xl);
+  border-radius: var(--dga-radius-lg);
+  font-family: var(--dga-font-family-text);
+}
+.dga-quote--filled { background: var(--dga-background-neutral-50); }
+.dga-quote > blockquote { position: relative; display: flex; flex-direction: column; gap: var(--dga-spacing-md); margin: 0; padding-block-start: 56px; }
+/* Large quotation mark, Primary SA-flag green, decorative. */
+.dga-quote > blockquote::before {
+  content: "\201D";
+  position: absolute;
+  inset-block-start: -16px;
+  inset-inline-start: 0;
+  color: var(--dga-text-primary-sa-flag);
+  font-size: 128px;
+  line-height: 1;
+  font-weight: var(--dga-font-weight-bold);
+}
+.dga-quote__title { margin: 0; color: var(--dga-text-default); font-size: var(--dga-display-xs-font-size); line-height: var(--dga-display-xs-line-height); font-weight: var(--dga-font-weight-medium); }
+.dga-quote__text { margin: 0; color: var(--dga-text-primary-paragraph); font-size: var(--dga-text-xl-font-size); line-height: var(--dga-text-xl-line-height); }
+.dga-quote > figcaption { display: flex; align-items: center; gap: var(--dga-spacing-lg); }
+.dga-quote__author { display: flex; flex-direction: column; }
+.dga-quote__name { color: var(--dga-text-default); font-size: var(--dga-text-xl-font-size); line-height: var(--dga-text-xl-line-height); font-weight: var(--dga-font-weight-medium); font-style: normal; }
+.dga-quote__role { color: var(--dga-text-primary-paragraph); font-size: var(--dga-text-lg-font-size); line-height: var(--dga-text-lg-line-height); }
+.dga-quote--sm { gap: var(--dga-spacing-3xl); }
+.dga-quote--sm > blockquote { padding-block-start: 40px; }
+.dga-quote--sm > blockquote::before { font-size: 88px; inset-block-start: -12px; }
+.dga-quote--sm .dga-quote__title { font-size: var(--dga-text-lg-font-size); line-height: var(--dga-text-lg-line-height); }
+.dga-quote--sm .dga-quote__text, .dga-quote--sm .dga-quote__name { font-size: var(--dga-text-md-font-size); line-height: var(--dga-text-md-line-height); }
+.dga-quote--sm .dga-quote__role { font-size: var(--dga-text-sm-font-size); line-height: var(--dga-text-sm-line-height); }

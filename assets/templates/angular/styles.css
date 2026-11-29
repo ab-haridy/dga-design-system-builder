@@ -1,0 +1,7 @@
+/* dga.css is listed before this file in angular.json "styles", so project rules can build on it. */
+html, body { margin: 0; }
+body {
+  background: var(--dga-background-body);
+  color: var(--dga-text-default);
+  font-family: var(--dga-font-family-text);
+}
