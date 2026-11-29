@@ -1,4 +1,5 @@
 import Link from "next/link";
+import styles from "./page.module.css";
 
 const services = [
   { title: "خدمة أولى", text: "وصف مختصر للخدمة وما يحتاجه المستفيد." },
@@ -11,7 +12,7 @@ export default function Home() {
     <>
       <header className="dga-header dga-header--divider">
         <div className="dga-header__inner">
-          <Link className="dga-header__logo font-bold text-(--dga-text-primary-sa-flag)" href="/">{"{{site_name}}"}</Link>
+          <Link className={`dga-header__logo ${styles.logo}`} href="/">{"{{site_name}}"}</Link>
           <nav className="dga-header__nav" id="main-nav" aria-label="القائمة الرئيسية">
             <ul>
               <li><Link className="dga-header__item" href="/" aria-current="page">الرئيسية</Link></li>
@@ -31,23 +32,23 @@ export default function Home() {
         </div>
       </header>
 
-      <main className="mx-auto grid w-full max-w-(--dga-container-max-width-desktop) flex-1 content-start gap-(--dga-section-gap) p-(--dga-section-padding)">
+      <main className={styles.main}>
         <section aria-labelledby="hero-title">
-          <h1 id="hero-title" className="m-0 mb-2 text-(length:--dga-display-md-font-size) leading-(--dga-display-md-line-height) font-bold text-dga-display max-sm:text-(length:--dga-display-xs-font-size) max-sm:leading-(--dga-display-xs-line-height)">
+          <h1 id="hero-title" className={styles.title}>
             مرحبًا بك في {"{{site_name}}"}
           </h1>
-          <p className="m-0 mb-6 max-w-(--dga-paragraph-max-width) text-(length:--dga-text-xl-font-size) leading-(--dga-text-xl-line-height) text-dga-paragraph">
+          <p className={styles.lead}>
             خدمات إلكترونية سهلة ومتاحة للجميع، مبنية وفق معايير هيئة الحكومة الرقمية.
           </p>
-          <div className="flex flex-wrap gap-(--dga-buttons-group-gap)">
+          <div className={styles.actions}>
             <a className="dga-btn dga-btn--primary" href="#services">تصفح الخدمات</a>
             <a className="dga-btn dga-btn--secondary-outline" href="#about">تعرّف علينا</a>
           </div>
         </section>
 
         <section id="services" aria-labelledby="services-title">
-          <h2 id="services-title" className="dga-card__title mb-4">الخدمات</h2>
-          <div className="grid gap-6 [grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))]">
+          <h2 id="services-title" className={`dga-card__title ${styles.sectionTitle}`}>الخدمات</h2>
+          <div className={styles.grid}>
             {services.map((s) => (
               <article key={s.title} className="dga-card dga-card--shadow">
                 <div className="dga-card__body">

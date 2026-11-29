@@ -9,7 +9,7 @@ Tested with Next.js 15.5 (app router, TypeScript, Tailwind 4): `next build` with
 | CSS layer, fonts, header JS, demo page | `public/dga/` via `scripts/copy_assets.py PROJECT --dest public/dga --demo --tailwind --apply` (`--tailwind` only with Tailwind 4) |
 | Root layout | `app/layout.tsx` from `assets/templates/nextjs/layout.tsx` (new project) or edited (existing) |
 | Global styles | `app/globals.css` from `assets/templates/nextjs/globals.css` |
-| Starter page | `app/page.tsx` from `assets/templates/nextjs/page.tsx` (new project only) |
+| Starter page | `app/page.tsx` and `app/page.module.css` from `assets/templates/nextjs/` (new project only) |
 | Attribution | `metadata.generator` in `app/layout.tsx`: `scripts/attribution.py PROJECT --stack nextjs --apply` |
 
 With a `src/` folder, the same files live under `src/app/`; the import becomes `../../public/dga/css/dga.css`.
@@ -42,7 +42,7 @@ export default function RootLayout({ children }) {
 
 ## Tailwind
 
-`globals.css` keeps `@import "tailwindcss"` and imports `public/dga/css/dga-tailwind.css` right after it. That shared file (`assets/css/dga-tailwind.css`, the same for every stack) maps a small set of tokens with `@theme inline` (`bg-dga-card`, `text-dga-display`, `rounded-dga-md`, `font-sans`). Without Tailwind, drop both imports. Any other token works as an arbitrary value: `text-(length:--dga-text-xl-font-size)`, `p-(--dga-section-padding)`, `max-w-(--dga-container-max-width-desktop)`. Tokens switch with dark mode and screen size, so the utilities do too.
+`globals.css` keeps `@import "tailwindcss"` and imports `public/dga/css/dga-tailwind.css` right after it. That shared file (`assets/css/dga-tailwind.css`, the same for every stack) maps a small set of tokens with `@theme inline` (`bg-dga-card`, `text-dga-display`, `rounded-dga-md`, `font-sans`). Without Tailwind, drop both imports. For any other token, write a class in a CSS module that uses `var(--dga-…)`; never an arbitrary-value class. Tokens switch with dark mode and screen size, so the mapped utilities and module classes do too.
 
 Tailwind's preflight lives in a cascade layer; the `dga-` component classes are unlayered, so they win without `!important`.
 

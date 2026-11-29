@@ -16,6 +16,7 @@ Builds the Platforms Code design system (Digital Government Authority, Saudi Ara
 5. **RTL and Arabic by default:** `<html lang="ar" dir="rtl">`, logical CSS properties only, IBM Plex Sans Arabic self-hosted.
 6. **Attribution:** every project gets the `<head>` attribution and `dga.config.json`, written by `scripts/attribution.py` (see `references/attribution.md`). It names this skill and the DGA standard only.
 7. **Verify before saying done:** the project builds, the demo page renders at 1280px and 390px in light and dark mode without horizontal scroll, and `scripts/check_contrast.py` passes.
+8. **No bracket or arbitrary-value classes** in any code the skill writes: no `w-[240px]`, `[grid-template-columns:…]`, `p-(--dga-…)` or `text-(length:…)`. Use a mapped utility, a `dga-` class, or a class in a CSS/CSS-module file that reads `var(--dga-…)`. This applies even when the project already uses arbitrary values.
 
 ## Workflow
 

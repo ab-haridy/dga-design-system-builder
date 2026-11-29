@@ -6,7 +6,7 @@
  *
  * Utilities then follow the design system, dark mode and screen size:
  *   bg-dga-card  text-dga-display  border-dga-neutral  font-sans  rounded-dga-md
- * Any other token works as an arbitrary value: bg-(--dga-background-primary-50)
+ * For any other token, write a CSS class that uses var(--dga-...); no arbitrary-value classes.
  */
 @theme inline {
   --font-sans: var(--dga-font-family-text);

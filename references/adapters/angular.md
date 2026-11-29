@@ -52,7 +52,7 @@ Only when the project already uses it (or the user asks). Tailwind 4 setup on An
 
    `dga-tailwind.css` is the token mapping shared with the other stacks (`assets/css/dga-tailwind.css`).
 
-Utilities then read the tokens and follow dark mode and screen size (`bg-dga-card`, `rounded-dga-md`, `p-(--dga-section-padding)`). Preflight lives in a cascade layer and the `dga-` classes are unlayered, so components keep their styles.
+Utilities then read the tokens and follow dark mode and screen size (`bg-dga-card`, `rounded-dga-md`). Preflight lives in a cascade layer and the `dga-` classes are unlayered, so components keep their styles. For any other token, write a CSS class that uses `var(--dga-…)`; never an arbitrary-value class.
 
 Tailwind 3: the mapping from `dga-tailwind.css` in `tailwind.config` `theme.extend` with `var(--dga-…)` values.
 
