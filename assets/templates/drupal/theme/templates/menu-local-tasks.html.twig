@@ -1,0 +1,12 @@
+{#
+/**
+ * @file
+ * Page tabs as a row of small dga buttons.
+ */
+#}
+{% if primary %}
+  <nav class="dga-tasks" aria-label="{{ 'Primary tabs'|t }}"><ul>{{ primary }}</ul></nav>
+{% endif %}
+{% if secondary %}
+  <nav class="dga-tasks" aria-label="{{ 'Secondary tabs'|t }}"><ul>{{ secondary }}</ul></nav>
+{% endif %}

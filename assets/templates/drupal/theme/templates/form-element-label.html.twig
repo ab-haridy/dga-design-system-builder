@@ -1,0 +1,10 @@
+{#
+/**
+ * @file
+ * Label as .dga-label, with the dga required mark.
+ */
+#}
+{% set classes = ['dga-label', title_display == 'invisible' ? 'visually-hidden'] %}
+{% if title is not empty or required %}
+  <label{{ attributes.addClass(classes) }}>{{ title }}{% if required %} <span class="dga-label__required" aria-hidden="true">*</span>{% endif %}</label>
+{% endif %}

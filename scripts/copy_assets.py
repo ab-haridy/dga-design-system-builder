@@ -17,6 +17,7 @@ different ones are reported as "replace".
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 SKILL = Path(__file__).resolve().parent.parent
@@ -27,6 +28,11 @@ def demo_page():
     html = (ASSETS / "demo" / "components.html").read_text(encoding="utf-8")
     html = re.sub(r'[ \t]*<link rel="stylesheet" href="\.\./css/[^"]+">\n', "", html)
     html = html.replace("</title>", '</title>\n  <link rel="stylesheet" href="css/dga.css">', 1)
+    # The demo page is the skill's own file, so it carries the generator meta (with the repo URL) itself.
+    if 'name="generator"' not in html:
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        from attribution import GENERATOR
+        html = html.replace("</title>", f'</title>\n  <meta name="generator" content="{GENERATOR}">', 1)
     return html
 
 

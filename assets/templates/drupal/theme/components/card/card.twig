@@ -1,0 +1,8 @@
+{% set h = 'h' ~ (heading_level|default(3)) %}
+<article class="dga-card{{ shadow is not same as(false) ? ' dga-card--shadow' }}">
+  <div class="dga-card__body">
+    <{{ h }} class="dga-card__title">{% if url %}<a href="{{ url }}">{{ title }}</a>{% else %}{{ title }}{% endif %}</{{ h }}>
+    {% if description %}<p class="dga-card__description">{{ description }}</p>{% endif %}
+  </div>
+  {% if block('footer') is not empty %}<div class="dga-card__actions">{% block footer %}{% endblock %}</div>{% endif %}
+</article>

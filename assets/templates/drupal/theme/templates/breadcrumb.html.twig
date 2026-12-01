@@ -1,0 +1,21 @@
+{#
+/**
+ * @file
+ * Breadcrumb as the dga breadcrumb. The last item without a URL is the current page.
+ */
+#}
+{% if breadcrumb %}
+  <nav class="dga-breadcrumb" aria-label="{{ 'Breadcrumb'|t }}">
+    <ol>
+      {% for item in breadcrumb %}
+        <li>
+          {% if item.url %}
+            <a href="{{ item.url }}">{{ item.text }}</a>
+          {% else %}
+            <span aria-current="page">{{ item.text }}</span>
+          {% endif %}
+        </li>
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

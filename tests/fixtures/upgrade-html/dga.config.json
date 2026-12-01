@@ -1,0 +1,15 @@
+{
+  "$comment": "Written by dga-design-system-builder. The skill reads it on the next run to report only what changed. Do not edit by hand.",
+  "generator": "dga-design-system-builder",
+  "generatorVersion": "0.9.0",
+  "tokensVersion": "0.9.0",
+  "source": "https://github.com/ab-haridy/dga-design-system-builder",
+  "stack": "html",
+  "mode": "new",
+  "prefix": "dga-",
+  "installedAt": "2026-06-01",
+  "updatedAt": "2026-06-01",
+  "components": ["button", "card", "alert", "shell"],
+  "files": ["assets/dga/css/dga.css", "assets/dga/js/dga-header.js", "assets/dga/fonts/", "index.html"],
+  "phasesApplied": ["foundation", "components"]
+}

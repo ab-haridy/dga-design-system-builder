@@ -79,3 +79,17 @@ Sub-menus (mega menu, Figma "Nav Header Sub-Menu") need JS for open/close and fo
 - Bottom row: legal links (Text sm, gap 16), copyright (Text sm), logos (48px high), social links (40 × 40 outlined squares, each with `aria-label`).
 
 \* Foundations hover colors that fail AA on the footer backgrounds: `link-neutral-hovered` 4.34:1 on `background-neutral-100`, `link-oncolor-hovered` 3.64:1 on the dark-mode brand footer. Hover keeps the rest color and adds the underline. See `references/accessibility-rtl.md#contrast`.
+
+## Skip link
+
+The first element in `<body>`, before the header. Hidden until it gets keyboard focus (WCAG 2.4.1).
+
+```html
+<a class="dga-skip-link" href="#main">تخطَّ إلى المحتوى</a>
+<header class="dga-header">…</header>
+<main id="main" tabindex="-1">…</main>
+```
+
+- `tabindex="-1"` on `<main>` lets the browser move focus there, so the next Tab continues from the content.
+- WordPress block themes get a skip link from core; do not add a second one.
+- `.dga-visually-hidden` hides text visually and keeps it for screen readers (an icon button's label, a table caption).

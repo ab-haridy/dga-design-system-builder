@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * Front page: the page layout plus the dga demo sections, built from this theme's components.
+ */
+#}
+{% extends "page.html.twig" %}
+{% block content %}
+  <section class="dga-hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">مرحبًا بك في {{ site_name }}</h1>
+    <p>خدمات إلكترونية سهلة ومتاحة للجميع، مبنية وفق معايير هيئة الحكومة الرقمية.</p>
+    <div class="dga-actions">
+      {{ include('{{theme_slug}}:button', { label: 'تصفح الخدمات', url: '#services' }, with_context = false) }}
+      {{ include('{{theme_slug}}:button', { label: 'تعرّف علينا', url: '#about', variant: 'secondary-outline' }, with_context = false) }}
+    </div>
+  </section>
+
+  <section id="services" aria-labelledby="services-title">
+    <h2 id="services-title" class="dga-section-title">الخدمات</h2>
+    <div class="dga-cards">
+      {% for name in ['خدمة أولى', 'خدمة ثانية', 'خدمة ثالثة'] %}
+        {{ include('{{theme_slug}}:card', { title: name, url: '#services', description: 'وصف مختصر للخدمة وما يحتاجه المستفيد.' }, with_context = false) }}
+      {% endfor %}
+    </div>
+  </section>
+
+  <div id="about">
+    {% embed '{{theme_slug}}:alert' with { variant: 'info', title: 'صفحة تجريبية', demo_url: demo_url } only %}
+      {% block text %}كل المكونات المتاحة في <a class="dga-link dga-link--inline" href="{{ demo_url }}">صفحة العرض</a>.{% endblock %}
+    {% endembed %}
+  </div>
+
+  {{ page.content }}
+{% endblock %}

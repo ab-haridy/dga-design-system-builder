@@ -8,7 +8,7 @@ For static sites and server-rendered pages that link CSS files directly (no bund
 | --- | --- |
 | CSS layer, fonts, header JS, demo page | `assets/dga/` (or the project's static folder), via `scripts/copy_assets.py PROJECT --dest assets/dga --demo --apply` |
 | Starter page (new project) | `index.html` from `assets/templates/html/index.html` |
-| `DESIGN_SYSTEM.md`, `dga.config.json` | project root, from `assets/templates/` |
+| `DESIGN_SYSTEM.md`, `dga.config.json` | project root, via `scripts/write_docs.py` |
 | Attribution | every page's `<head>`: `scripts/attribution.py PROJECT --stack html --apply` |
 
 Keep `assets/dga/css` and `assets/dga/fonts` side by side: `dga.css` loads the fonts from `../fonts/`.
@@ -36,7 +36,7 @@ Every page:
 
 1. `copy_assets.py PROJECT --dest assets/dga --demo --apply`
 2. Write `index.html` from the template, replacing `{{site_name}}`, `{{year}}` and `{{dga_path}}` (= `assets/dga`).
-3. Write `DESIGN_SYSTEM.md` and `dga.config.json` from the templates (`stack: html`, `mode: new`, list the files).
+3. `write_docs.py PROJECT --stack html --mode new --dga-path assets/dga --demo-path assets/dga/dga-demo.html --file index.html --apply`
 4. `attribution.py PROJECT --stack html --apply`
 5. Verify: open `index.html` and `assets/dga/dga-demo.html` through a local server (`python3 -m http.server`), not `file://`. Check 1280 and 390 px, light and dark (`data-theme="dark"` on `<html>`), no horizontal scroll, fonts loaded (no 404 for `.woff2`).
 

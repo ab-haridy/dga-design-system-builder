@@ -20,6 +20,7 @@ function closeMenu() {
 </script>
 
 <template>
+  <a class="dga-skip-link" href="#main">تخطَّ إلى المحتوى</a>
   <header class="dga-header dga-header--divider is-enhanced" :class="{ 'is-open': menuOpen }" @keydown.esc="closeMenu">
     <div class="dga-header__inner">
       <a class="dga-header__logo site-name" href="/">{{ siteName }}</a>
@@ -43,7 +44,7 @@ function closeMenu() {
     </div>
   </header>
 
-  <main class="page">
+  <main class="page" id="main" tabindex="-1">
     <section class="hero" aria-labelledby="hero-title">
       <h1 id="hero-title">مرحبًا بك في {{ siteName }}</h1>
       <p>خدمات إلكترونية سهلة ومتاحة للجميع، مبنية وفق معايير هيئة الحكومة الرقمية.</p>

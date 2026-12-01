@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: new-vue
+expected_outcome: |
+  A new Vue project that uses the dga layer (dga.css, self-hosted IBM Plex Sans Arabic, dga- classes), Arabic RTL, a demo page, DESIGN_SYSTEM.md, dga.config.json and the head attribution; the build or check succeeds.

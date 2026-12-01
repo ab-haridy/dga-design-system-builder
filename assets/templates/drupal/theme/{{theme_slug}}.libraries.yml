@@ -1,0 +1,10 @@
+# dga.css: fonts + tokens + components (copied by copy_assets.py). dga-drupal.css: Drupal markup bridge.
+dga:
+  version: 1.1.0
+  css:
+    base:
+      assets/dga/css/dga.css: { preprocess: false }
+    theme:
+      assets/dga-drupal.css: {}
+  js:
+    assets/dga/js/dga-header.js: { attributes: { defer: true } }

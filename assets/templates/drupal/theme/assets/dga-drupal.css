@@ -1,0 +1,47 @@
+/* Bridge between Drupal markup and the dga layer (dga.css). Every value is a token. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Footer at the bottom of short pages. */
+.dga-page { display: flex; flex-direction: column; min-block-size: 100vh; }
+.dga-main {
+  flex: 1; inline-size: 100%; max-inline-size: var(--dga-container-max-width-desktop); margin-inline: auto;
+  padding: var(--dga-section-padding); display: grid; gap: var(--dga-section-gap); align-content: start;
+}
+.dga-main > * { min-inline-size: 0; }
+.dga-main:focus { outline: none; }
+
+/* Core output mapped to dga parts in the templates: page tabs, forms, links. */
+.dga-tasks ul { display: flex; flex-wrap: wrap; gap: var(--dga-spacing-md); margin: 0; padding: 0; list-style: none; }
+.dga-main form { display: grid; gap: var(--dga-spacing-xl); max-inline-size: var(--dga-paragraph-max-width); }
+.dga-main form > * { min-inline-size: 0; }
+.dga-main .form-actions { display: flex; flex-wrap: wrap; gap: var(--dga-buttons-group-gap); }
+.dga-field--choice { display: flex; align-items: center; gap: var(--dga-spacing-md); }
+/* Plain links in content. :where keeps these below every dga component rule (pagination, breadcrumb). */
+:where(.dga-main) :where(a:not([class])), :where(.dga-main) :where(.feed-icon) { color: var(--dga-link-primary); }
+:where(.dga-main) :where(a:not([class])):hover { color: var(--dga-link-primary-hovered); }
+:where(.dga-main h2) :where(a:not([class])) { color: inherit; text-decoration: none; }
+:where(.dga-main h2) :where(a:not([class])):hover { text-decoration: underline; }
+.dga-main h1:empty { display: none; }
+.dga-main ul.links.inline { display: flex; flex-wrap: wrap; gap: var(--dga-spacing-xl); margin: 0; padding: 0; list-style: none; }
+.views-row + .views-row { margin-block-start: var(--dga-spacing-3xl); padding-block-start: var(--dga-spacing-3xl); border-block-start: 1px solid var(--dga-border-neutral-secondary); }
+.views-row article h2 { margin: 0 0 var(--dga-spacing-md); font-size: var(--dga-text-xl-font-size); line-height: var(--dga-text-xl-line-height); }
+.views-row article footer { margin-block: var(--dga-spacing-md); color: var(--dga-text-secondary-paragraph); font-size: var(--dga-text-sm-font-size); }
+.dga-main h1 { margin: 0; font-size: var(--dga-display-sm-font-size); line-height: var(--dga-display-sm-line-height); color: var(--dga-text-display); }
+body.dga-drupal { margin: 0; font-family: var(--dga-font-family-text); background: var(--dga-background-body); color: var(--dga-text-default); }
+
+/* Site name in the header bar. */
+.dga-site-name { font-size: var(--dga-text-lg-font-size); line-height: var(--dga-text-lg-line-height); font-weight: var(--dga-font-weight-bold); color: var(--dga-text-primary-sa-flag); }
+.dga-header__logo { text-decoration: none; }
+
+
+/* Front page sections. */
+.dga-hero h1 { margin: 0 0 var(--dga-spacing-md); font-size: var(--dga-display-md-font-size); line-height: var(--dga-display-md-line-height); font-weight: var(--dga-font-weight-bold); color: var(--dga-text-display); letter-spacing: var(--dga-display-md-letter-spacing); }
+.dga-hero p { margin: 0 0 var(--dga-spacing-3xl); max-inline-size: var(--dga-paragraph-max-width); font-size: var(--dga-text-xl-font-size); line-height: var(--dga-text-xl-line-height); color: var(--dga-text-primary-paragraph); }
+.dga-actions { display: flex; flex-wrap: wrap; gap: var(--dga-buttons-group-gap); }
+.dga-section-title { margin: 0 0 var(--dga-spacing-xl); font-size: var(--dga-display-sm-font-size); line-height: var(--dga-display-sm-line-height); color: var(--dga-text-display); }
+.dga-cards { display: grid; gap: var(--dga-spacing-3xl); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+@media (max-width: 599px) {
+  .dga-hero h1 { font-size: var(--dga-display-xs-font-size); line-height: var(--dga-display-xs-line-height); letter-spacing: 0; }
+  .dga-hero p { font-size: var(--dga-text-lg-font-size); line-height: var(--dga-text-lg-line-height); }
+}

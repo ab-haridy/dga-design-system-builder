@@ -16,6 +16,8 @@ Tested with Vue 3.5 on Vite 8 (`create-vue`, TypeScript, Vitest, ESLint), with p
 
 The layer lives under `src/`, not `public/`: Vite warns on every dev start when source code imports a file from `public/`. The demo page is a static file, so it keeps its own copy in `public/dga/`; delete that folder when the demo is no longer needed.
 
+Scaffold non-interactively: `create-vue` asks for a project name when the target folder is not empty, and a folder with only `.git` counts as not empty. Create the app in a temporary folder (`npm create vue@latest tmp-app -- --typescript --vitest --eslint`), then move its files into the project folder. The scaffold needs Node 22.18+ or 24.12+: check `node -v` first and switch with nvm when it is older. On Apple silicon use an arm64 Node (`node -p process.arch` prints `arm64`): an x64 Node installs the wrong native packages and `vite build` fails.
+
 A project that `create-vue` has just made is detected as `existing`. When the user asked for a new project, treat it as new: replace `App.vue`, `main.ts` and `assets/main.css`, and delete the scaffold's `components/` folder (with its test), `assets/base.css` and `assets/logo.svg`.
 
 ## Wiring

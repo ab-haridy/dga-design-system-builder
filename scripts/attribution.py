@@ -30,6 +30,8 @@ VERSION = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
 NAME = "dga-design-system-builder"
 SOURCE = "https://github.com/ab-haridy/dga-design-system-builder"
 START, END = f"{NAME}:start", f"{NAME}:end"
+# The generator meta names the repo too: it is the one trace that survives HTML minifiers and React (Next.js).
+GENERATOR = f"{NAME} {VERSION} ({SOURCE})"
 SKIP = {"node_modules", ".git", "vendor", "dist", "build", ".next", ".nuxt", ".angular", "coverage"}
 
 
@@ -42,7 +44,7 @@ def comment_lines(stack, date):
         f"  Stack: {stack} | Tokens: v{VERSION} | Installed: {date}",
         "  Docs: DESIGN_SYSTEM.md",
         f"{END} -->",
-        f'<meta name="generator" content="{NAME} {VERSION}">',
+        f'<meta name="generator" content="{GENERATOR}">',
     ]
 
 
@@ -59,7 +61,10 @@ def patch_html(text, stack, date):
     if BLOCK_RE.search(text):
         indent = re.match(r"[ \t]*", BLOCK_RE.search(text).group(0)).group(0)
         return BLOCK_RE.sub(lambda _: html_block(stack, date, indent) + "\n", text, count=1)
-    head = re.search(r"<head\b[^>]*>[ \t]*\n?", text, re.I)
+    # Ignore "<head>" written inside HTML, Twig or JSX comments (template docblocks often mention it).
+    comments = [m.span() for m in re.finditer(r"<!--.*?-->|\{#.*?#\}|\{/\*.*?\*/\}", text, re.S)]
+    head = next((m for m in re.finditer(r"<head\b[^>]*>[ \t]*\n?", text, re.I)
+                 if not any(a <= m.start() < b for a, b in comments)), None)
     if not head:
         return None
     head_close = re.search(r"</head>", text[head.end():], re.I)
@@ -95,7 +100,7 @@ def patch_functions_php(text, stack, date):
 
 def patch_next_metadata(text):
     """app router layout: add or update `generator` in `export const metadata = {`."""
-    value = f'generator: "{NAME} {VERSION}", // {NAME}'
+    value = f'generator: "{GENERATOR}", // {NAME}'
     tagged = re.compile(r"[ \t]*generator:\s*[\"'][^\"']*[\"'],?\s*//\s*" + re.escape(NAME) + r"[^\n]*")
     if tagged.search(text):
         return tagged.sub(lambda m: re.match(r"[ \t]*", m.group(0)).group(0) + value, text, count=1)
@@ -108,7 +113,7 @@ def patch_next_metadata(text):
 
 
 def patch_next_document(text):
-    meta = f'<meta name="generator" content="{NAME} {VERSION}" /> {{/* {NAME} */}}'
+    meta = f'<meta name="generator" content="{GENERATOR}" /> {{/* {NAME} */}}'
     tagged = re.compile(r"[ \t]*<meta name=\"generator\" content=\"" + re.escape(NAME) + r"[^\"]*\" />[^\n]*")
     if tagged.search(text):
         return tagged.sub(lambda m: re.match(r"[ \t]*", m.group(0)).group(0) + meta, text, count=1)
@@ -123,7 +128,9 @@ def patch_next_document(text):
 def html_pages(root, given):
     if given:
         return [root / f for f in given]
-    return [p for p in sorted(root.rglob("*.html")) if not any(part in SKIP for part in p.relative_to(root).parts)]
+    # Skip the layer the skill copied (assets/dga/dga-demo.html …): copy_assets.py owns those files.
+    return [p for p in sorted(root.rglob("*.html"))
+            if not any(part in SKIP or part == "dga" for part in p.relative_to(root).parent.parts)]
 
 
 def plan(root, stack, date, files):
@@ -151,7 +158,7 @@ def plan(root, stack, date, files):
         elif stack == "vue":
             if (root / "nuxt.config.ts").exists() or (root / "nuxt.config.js").exists():
                 out.append({"file": "nuxt.config.ts", "action": "manual", "reason": "Nuxt sets <head> in config",
-                            "snippet": f"app: {{ head: {{ meta: [{{ name: 'generator', content: '{NAME} {VERSION}' }}] }} }}"})
+                            "snippet": f"app: {{ head: {{ meta: [{{ name: 'generator', content: '{GENERATOR}' }}] }} }}"})
                 return out
             targets = [root / "index.html"]
         else:
@@ -166,12 +173,12 @@ def plan(root, stack, date, files):
         layout = next((p for p in layouts if p.exists()), None)
         document = next((p for p in documents if p.exists()), None)
         if layout:
-            via(layout, patch_next_metadata, f'export const metadata = {{ generator: "{NAME} {VERSION}" }};')
+            via(layout, patch_next_metadata, f'export const metadata = {{ generator: "{GENERATOR}" }};')
         elif document:
-            via(document, patch_next_document, f'<meta name="generator" content="{NAME} {VERSION}" />')
+            via(document, patch_next_document, f'<meta name="generator" content="{GENERATOR}" />')
         else:
             out.append({"file": "app/layout.tsx", "action": "manual", "reason": "no app/layout or pages/_document",
-                        "snippet": f'export const metadata = {{ generator: "{NAME} {VERSION}" }};'})
+                        "snippet": f'export const metadata = {{ generator: "{GENERATOR}" }};'})
     elif stack == "wordpress":
         via(root / "functions.php", lambda s: patch_functions_php(s, stack, date), patch_functions_php("<?php", stack, date))
     elif stack == "drupal":

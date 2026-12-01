@@ -1,0 +1,35 @@
+{#
+/**
+ * @file
+ * Full pager as the dga pagination. Arrows point in the reading direction (mirrored by dga.css in RTL).
+ */
+#}
+{% set prev_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>' %}
+{% set next_arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>' %}
+{% if items %}
+  <nav class="dga-pagination" aria-label="{{ 'Pagination'|t }}">
+    <ul>
+      {% if items.previous %}
+        <li><a class="dga-pagination__arrow" href="{{ items.previous.href }}" aria-label="{{ 'Previous page'|t }}" rel="prev">{{ prev_arrow|raw }}</a></li>
+      {% endif %}
+      {% if ellipses.previous %}
+        <li><span class="dga-pagination__gap" aria-hidden="true">…</span></li>
+      {% endif %}
+      {% for key, item in items.pages %}
+        <li>
+          {% if current == key %}
+            <a href="{{ item.href }}" aria-current="page">{{ key }}</a>
+          {% else %}
+            <a href="{{ item.href }}">{{ key }}</a>
+          {% endif %}
+        </li>
+      {% endfor %}
+      {% if ellipses.next %}
+        <li><span class="dga-pagination__gap" aria-hidden="true">…</span></li>
+      {% endif %}
+      {% if items.next %}
+        <li><a class="dga-pagination__arrow" href="{{ items.next.href }}" aria-label="{{ 'Next page'|t }}" rel="next">{{ next_arrow|raw }}</a></li>
+      {% endif %}
+    </ul>
+  </nav>
+{% endif %}

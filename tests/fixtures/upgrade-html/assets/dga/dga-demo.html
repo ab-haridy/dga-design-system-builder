@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>المكونات — كود المنصات</title>
+  <link rel="stylesheet" href="css/dga.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: var(--dga-font-family-text); background: var(--dga-background-body); color: var(--dga-text-default); }
+    header { background: var(--dga-background-nav-header); color: var(--dga-text-oncolor-primary); padding: var(--dga-spacing-xl) var(--dga-container-padding-desktop); display: flex; justify-content: space-between; align-items: center; gap: var(--dga-spacing-xl); flex-wrap: wrap; }
+    header h1 { margin: 0; font-size: var(--dga-display-xs-font-size); line-height: var(--dga-display-xs-line-height); font-weight: var(--dga-font-weight-semibold); }
+    main { max-width: var(--dga-container-max-width-desktop); margin-inline: auto; padding: var(--dga-section-padding); display: grid; gap: var(--dga-section-gap); }
+    section { background: var(--dga-background-card); border-radius: var(--dga-card-radius); padding: var(--dga-card-lg-padding); }
+    h2 { margin: 0 0 var(--dga-spacing-xl); font-size: var(--dga-text-xl-font-size); line-height: var(--dga-text-xl-line-height); font-weight: var(--dga-font-weight-semibold); color: var(--dga-text-display); }
+    h3 { margin: var(--dga-spacing-3xl) 0 var(--dga-spacing-md); font-size: var(--dga-text-sm-font-size); font-weight: var(--dga-font-weight-semibold); color: var(--dga-text-secondary-paragraph); }
+    .row { display: flex; flex-wrap: wrap; gap: var(--dga-buttons-group-gap); align-items: center; }
+    .brand { background: var(--dga-background-nav-header); padding: var(--dga-spacing-xl); border-radius: var(--dga-radius-md); }
+    .cards { display: grid; gap: var(--dga-spacing-3xl); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); align-items: start; }
+    .cards-bg { background: var(--dga-background-body); padding: var(--dga-spacing-3xl); border-radius: var(--dga-radius-lg); }
+    .fields { display: grid; gap: var(--dga-spacing-3xl); grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>المكونات</h1>
+    <button type="button" class="dga-btn dga-btn--md dga-btn--on-color" id="theme" aria-pressed="false">الوضع الداكن</button>
+  </header>
+  <main>
+    <section aria-labelledby="h-btn">
+      <h2 id="h-btn">الأزرار</h2>
+      <div id="buttons"></div>
+      <h3>على خلفية ملونة</h3>
+      <div class="brand row">
+        <button type="button" class="dga-btn dga-btn--on-color">أساسي</button>
+        <button type="button" class="dga-btn dga-btn--on-color" aria-pressed="true">محدد</button>
+        <button type="button" class="dga-btn dga-btn--on-color dga-btn--destructive">حذف</button>
+        <button type="button" class="dga-btn dga-btn--on-color" disabled>معطّل</button>
+      </div>
+      <h3>أيقونة فقط، والأحجام</h3>
+      <div class="row">
+        <button type="button" class="dga-btn dga-btn--subtle dga-btn--icon" aria-label="إغلاق"><svg class="dga-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button type="button" class="dga-btn dga-btn--primary">التالي <svg class="dga-btn__icon dga-btn__icon--directional" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+        <button type="button" class="dga-btn dga-btn--primary dga-btn--md">متوسط</button>
+        <button type="button" class="dga-btn dga-btn--primary dga-btn--sm">صغير</button>
+        <a class="dga-btn dga-btn--secondary-outline" href="#h-btn">رابط بشكل زر</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-card">
+      <h2 id="h-card">البطاقات</h2>
+      <div class="cards-bg">
+        <div class="cards">
+          <article class="dga-card dga-card--shadow">
+            <span class="dga-card__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div class="dga-card__body">
+              <h3 class="dga-card__title"><a href="#h-card">تجديد الهوية الوطنية</a></h3>
+              <p class="dga-card__description">جدّد هويتك الوطنية إلكترونيًا خلال دقائق دون زيارة الفرع.</p>
+            </div>
+            <div class="dga-card__actions">
+              <a class="dga-btn dga-btn--primary dga-btn--md" href="#h-card">ابدأ الخدمة</a>
+              <a class="dga-btn dga-btn--secondary-outline dga-btn--md" href="#h-card">التفاصيل</a>
+            </div>
+          </article>
+
+          <article class="dga-card dga-card--stroke">
+            <div class="dga-card__body">
+              <h3 class="dga-card__title">بطاقة بحدّ</h3>
+              <p class="dga-card__description">نمط Stroke: حد بلون border-neutral-primary بلا ظل.</p>
+            </div>
+          </article>
+
+          <details class="dga-card dga-card--stroke dga-card--expandable" open>
+            <summary><span class="dga-card__body"><span class="dga-card__title">شروط الخدمة</span></span></summary>
+            <p class="dga-card__description">تفتح وتغلق دون JavaScript عبر العنصر details.</p>
+          </details>
+
+          <label class="dga-card dga-card--stroke dga-card--selectable">
+            <input class="dga-card__control" type="radio" name="plan" checked>
+            <span class="dga-card__body"><span class="dga-card__title">الباقة الأساسية</span><span class="dga-card__description">محددة (Selected).</span></span>
+          </label>
+
+          <label class="dga-card dga-card--stroke dga-card--selectable">
+            <input class="dga-card__control" type="radio" name="plan">
+            <span class="dga-card__body"><span class="dga-card__title">الباقة المتقدمة</span><span class="dga-card__description">قابلة للاختيار.</span></span>
+          </label>
+
+          <label class="dga-card dga-card--stroke dga-card--selectable">
+            <input class="dga-card__control" type="radio" name="plan" disabled>
+            <span class="dga-card__body"><span class="dga-card__title">باقة غير متاحة</span><span class="dga-card__description">معطّلة (Disabled).</span></span>
+          </label>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-field">
+      <h2 id="h-field">حقول الإدخال</h2>
+      <div class="fields">
+        <div class="dga-field">
+          <label class="dga-label" for="f-name">الاسم الكامل <span class="dga-label__required" aria-hidden="true">*</span></label>
+          <div class="dga-input"><input class="dga-input__field" id="f-name" required placeholder="كما في الهوية الوطنية" aria-describedby="f-name-h"></div>
+          <p class="dga-helper-text" id="f-name-h">الاسم الرباعي باللغة العربية</p>
+        </div>
+        <div class="dga-field">
+          <label class="dga-label" for="f-mobile">رقم الجوال</label>
+          <div class="dga-input" dir="ltr"><span class="dga-input__affix">+966</span><input class="dga-input__field" id="f-mobile" type="tel" value="5 1234 5678"></div>
+        </div>
+        <div class="dga-field">
+          <label class="dga-label" for="f-email">البريد الإلكتروني</label>
+          <div class="dga-input" dir="ltr"><input class="dga-input__field" id="f-email" type="email" value="name@example" aria-invalid="true" aria-describedby="f-email-e"></div>
+          <p class="dga-helper-text dga-helper-text--error" id="f-email-e"><span class="dga-helper-text__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>أدخل بريدًا إلكترونيًا صحيحًا</p>
+        </div>
+        <div class="dga-field">
+          <label class="dga-label" for="f-search">بحث (Lighter)</label>
+          <div class="dga-input dga-input--lighter"><span class="dga-input__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="M20 20l-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><input class="dga-input__field" id="f-search" type="search" placeholder="ابحث عن خدمة"></div>
+        </div>
+        <div class="dga-field">
+          <label class="dga-label dga-label--md" for="f-darker">متوسط (Darker)</label>
+          <div class="dga-input dga-input--md dga-input--darker"><input class="dga-input__field" id="f-darker" placeholder="حجم 32px"></div>
+        </div>
+        <div class="dga-field">
+          <label class="dga-label" for="f-ro">رقم الطلب (للقراءة فقط)</label>
+          <div class="dga-input"><input class="dga-input__field" id="f-ro" readonly value="REQ-2026-0042" dir="ltr"></div>
+        </div>
+        <div class="dga-field">
+          <label class="dga-label" for="f-city">المدينة <span class="dga-label__required" aria-hidden="true">*</span></label>
+          <div class="dga-input dga-input--select"><select class="dga-input__field" id="f-city" required>
+            <option value="" disabled selected hidden>اختر المدينة</option>
+            <option>الرياض</option><option>جدة</option><option>الدمام</option>
+          </select></div>
+        </div>
+        <div class="dga-field">
+          <label class="dga-label dga-label--md" for="f-type">نوع الطلب (متوسط)</label>
+          <div class="dga-input dga-input--md dga-input--select"><select class="dga-input__field" id="f-type"><option>جديد</option><option>تجديد</option></select></div>
+        </div>
+        <div class="dga-field">
+          <label class="dga-label" for="f-note">ملاحظات</label>
+          <div class="dga-input dga-input--textarea"><textarea class="dga-input__field" id="f-note" rows="4" maxlength="500" placeholder="اكتب ملاحظاتك" aria-describedby="f-note-c"></textarea></div>
+          <p class="dga-helper-text dga-helper-text--counter" aria-live="polite"><span dir="ltr" id="f-note-c">0 / 500</span></p>
+        </div>
+        <div class="dga-field">
+          <label class="dga-label" for="f-sel-dis">قائمة معطّلة</label>
+          <div class="dga-input dga-input--select"><select class="dga-input__field" id="f-sel-dis" disabled><option>غير متاح</option></select></div>
+        </div>
+        <div class="dga-field">
+          <label class="dga-label" for="f-dis">حقل معطّل</label>
+          <div class="dga-input"><input class="dga-input__field" id="f-dis" disabled placeholder="غير متاح"></div>
+          <p class="dga-helper-text">يُفعّل بعد اختيار نوع الطلب</p>
+        </div>
+      </div>
+    </section>
+    <section aria-labelledby="h-choice">
+      <h2 id="h-choice">الاختيار</h2>
+      <div class="fields">
+        <fieldset class="dga-choice-group">
+          <legend>مربع الاختيار</legend>
+          <label class="dga-choice"><input type="checkbox" class="dga-checkbox" id="c-on" checked> <span class="dga-choice__text">محدد (Primary)</span></label>
+          <label class="dga-choice"><input type="checkbox" class="dga-checkbox"> <span class="dga-choice__text">غير محدد<span class="dga-helper-text">نص مساعد تحت الخيار</span></span></label>
+          <label class="dga-choice"><input type="checkbox" class="dga-checkbox" id="c-ind"> <span class="dga-choice__text">جزئي (Indeterminate)</span></label>
+          <label class="dga-choice"><input type="checkbox" class="dga-checkbox dga-checkbox--neutral" checked> <span class="dga-choice__text">محايد (Neutral)</span></label>
+          <label class="dga-choice"><input type="checkbox" class="dga-checkbox dga-checkbox--sm" checked> <span class="dga-choice__text">صغير 20px</span></label>
+          <label class="dga-choice"><input type="checkbox" class="dga-checkbox" disabled checked> <span class="dga-choice__text">معطّل</span></label>
+          <label class="dga-choice"><input type="checkbox" class="dga-checkbox" aria-readonly="true" checked onclick="return false"> <span class="dga-choice__text">للقراءة فقط</span></label>
+        </fieldset>
+        <fieldset class="dga-choice-group">
+          <legend>الاختيار الواحد</legend>
+          <label class="dga-choice"><input type="radio" class="dga-radio" name="r" id="r-1" checked> <span class="dga-choice__text">زيارة الفرع</span></label>
+          <label class="dga-choice"><input type="radio" class="dga-radio" name="r" id="r-2"> <span class="dga-choice__text">توصيل للمنزل</span></label>
+          <label class="dga-choice"><input type="radio" class="dga-radio dga-radio--neutral" name="r2" checked> <span class="dga-choice__text">محايد (Neutral)</span></label>
+          <label class="dga-choice"><input type="radio" class="dga-radio" name="r3" disabled checked> <span class="dga-choice__text">معطّل</span></label>
+          <p class="dga-helper-text dga-helper-text--error">اختر طريقة الاستلام</p>
+        </fieldset>
+        <fieldset class="dga-choice-group">
+          <legend>المفتاح</legend>
+          <label class="dga-choice"><input type="checkbox" role="switch" class="dga-switch" id="s-on" checked> <span class="dga-choice__text">الإشعارات</span></label>
+          <label class="dga-choice"><input type="checkbox" role="switch" class="dga-switch" id="s-off"> <span class="dga-choice__text">الرسائل النصية</span></label>
+          <label class="dga-choice"><input type="checkbox" role="switch" class="dga-switch dga-switch--neutral" checked> <span class="dga-choice__text">محايد (Neutral)</span></label>
+          <label class="dga-choice"><input type="checkbox" role="switch" class="dga-switch" disabled checked> <span class="dga-choice__text">معطّل وفعّال</span></label>
+          <label class="dga-choice"><input type="checkbox" role="switch" class="dga-switch" disabled> <span class="dga-choice__text">معطّل</span></label>
+        </fieldset>
+      </div>
+    </section>
+    <section aria-labelledby="h-tag">
+      <h2 id="h-tag">الوسوم والحالات</h2>
+      <h3>Tag</h3>
+      <div class="row" id="tags"></div>
+      <div class="row" id="tags-outline" style="margin-block-start: var(--dga-spacing-md)"></div>
+      <div class="row" style="margin-block-start: var(--dga-spacing-md)">
+        <span class="dga-tag dga-tag--success dga-tag--rounded"><svg class="dga-tag__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>مكتمل</span>
+        <span class="dga-tag dga-tag--info dga-tag--sm">متوسط 24</span>
+        <span class="dga-tag dga-tag--warning dga-tag--xs">صغير 20</span>
+        <span class="dga-tag dga-tag--success dga-tag--icon" role="img" aria-label="مكتمل"><svg class="dga-tag__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l4 4 10-10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </div>
+      <div class="brand row" style="margin-block-start: var(--dga-spacing-md)">
+        <span class="dga-tag dga-tag--on-color">على خلفية ملونة</span>
+        <span class="dga-tag dga-tag--on-color dga-tag--outline">بحد</span>
+      </div>
+      <h3>Status Tag</h3>
+      <div id="statuses" style="display: grid; gap: var(--dga-spacing-md)"></div>
+    </section>
+    <section aria-labelledby="h-alert">
+      <h2 id="h-alert">التنبيهات والإشعارات</h2>
+      <h3>Notification</h3>
+      <div id="notifications" style="display: grid; gap: var(--dga-spacing-md)"></div>
+      <h3>Inline Alert</h3>
+      <div id="alerts" style="display: grid; gap: var(--dga-spacing-xl)"></div>
+    </section>
+    <section aria-labelledby="h-nav">
+      <h2 id="h-nav">التنقل</h2>
+      <h3>Breadcrumb</h3>
+      <nav class="dga-breadcrumb" aria-label="مسار التنقل"><ol>
+        <li><a href="#h-nav">الرئيسية</a></li><li><a href="#h-nav">الخدمات</a></li><li><a href="#h-nav">الأحوال المدنية</a></li><li><span aria-current="page">تجديد الهوية الوطنية</span></li>
+      </ol></nav>
+      <h3>Pagination</h3>
+      <nav class="dga-pagination" aria-label="الصفحات"><ul>
+        <li><a class="dga-pagination__arrow" href="#h-nav" aria-label="الصفحة السابقة"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><a href="#h-nav">1</a></li><li><a href="#h-nav" aria-current="page">2</a></li><li><a href="#h-nav">3</a></li>
+        <li><span class="dga-pagination__gap" aria-hidden="true">…</span></li><li><a href="#h-nav">12</a></li>
+        <li><a class="dga-pagination__arrow" href="#h-nav" aria-label="الصفحة التالية"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+      </ul></nav>
+      <h3>Accordion</h3>
+      <div class="dga-accordion-group" id="acc">
+        <details class="dga-accordion" open><summary>ما المستندات المطلوبة؟</summary><div class="dga-accordion__body"><p>صورة شخصية حديثة، والهوية الحالية.</p></div></details>
+        <details class="dga-accordion"><summary>كم تستغرق الخدمة؟</summary><div class="dga-accordion__body"><p>تصدر الهوية الجديدة خلال 3 أيام عمل.</p></div></details>
+        <details class="dga-accordion dga-accordion--md dga-accordion--leading"><summary>متوسط، والسهم قبل العنوان</summary><div class="dga-accordion__body"><p>نص المحتوى.</p></div></details>
+        <details class="dga-accordion dga-accordion--sm dga-accordion--flush"><summary>صغير ومسطّح (Flush)</summary><div class="dga-accordion__body"><p>نص المحتوى.</p></div></details>
+      </div>
+    </section>
+    <section aria-labelledby="h-content">
+      <h2 id="h-content">المحتوى</h2>
+      <h3>Link</h3>
+      <div class="row">
+        <a class="dga-link" href="#h-content">رابط أساسي <svg class="dga-link__icon--directional" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="dga-link dga-link--neutral" href="#h-content">رابط محايد</a>
+        <a class="dga-link dga-link--sm" href="#h-content">رابط صغير</a>
+        <a class="dga-link" aria-disabled="true">رابط معطّل</a>
+      </div>
+      <p class="dga-alert__text" style="margin-block-start: var(--dga-spacing-md)">للاطلاع على التفاصيل راجع <a class="dga-link dga-link--inline" href="#h-content">دليل الخدمة</a> قبل التقديم.</p>
+      <div class="brand row" style="margin-block-start: var(--dga-spacing-md)"><a class="dga-link dga-link--on-color" href="#h-content">رابط على خلفية ملونة</a></div>
+      <h3>Divider</h3>
+      <hr class="dga-divider">
+      <div class="row" style="block-size: 32px; margin-block-start: var(--dga-spacing-md)"><span>أ</span><hr class="dga-divider dga-divider--vertical"><span>ب</span><hr class="dga-divider dga-divider--vertical dga-divider--primary"><span>ج</span></div>
+      <h3>Avatar</h3>
+      <div class="row">
+        <span class="dga-avatar dga-avatar--24" role="img" aria-label="سارة">س</span>
+        <span class="dga-avatar dga-avatar--32" role="img" aria-label="محمد">م</span>
+        <span class="dga-avatar" role="img" aria-label="نورة">ن</span>
+        <span class="dga-avatar dga-avatar--48 dga-avatar--border" role="img" aria-label="مستخدم"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></span>
+        <span class="dga-avatar dga-avatar--64 dga-avatar--square" role="img" aria-label="عبدالله">ع</span>
+        <span class="dga-avatar dga-avatar--80" role="img" aria-label="فهد">ف</span>
+        <span class="dga-avatar dga-avatar--120" role="img" aria-label="ريم">ر</span>
+        <span class="dga-avatar-group" role="group" aria-label="4 مشاركين"><span class="dga-avatar" aria-hidden="true">س</span><span class="dga-avatar" aria-hidden="true">م</span><span class="dga-avatar" aria-hidden="true">ن</span><span class="dga-avatar" aria-hidden="true">+1</span></span>
+      </div>
+      <h3>Quote</h3>
+      <div class="fields">
+        <figure class="dga-quote dga-quote--filled">
+          <blockquote><p class="dga-quote__title">خدمة سهلة وسريعة</p><p class="dga-quote__text">أنجزت التجديد من الجوال في أقل من عشر دقائق.</p></blockquote>
+          <figcaption><span class="dga-avatar dga-avatar--48" aria-hidden="true">ع</span><span class="dga-quote__author"><cite class="dga-quote__name">عبدالرحمن</cite><span class="dga-quote__role">مستفيد من الخدمة</span></span></figcaption>
+        </figure>
+        <figure class="dga-quote dga-quote--sm">
+          <blockquote><p class="dga-quote__text">صغير (Small) بلا خلفية.</p></blockquote>
+          <figcaption><span class="dga-quote__author"><cite class="dga-quote__name">اسم الكاتب</cite><span class="dga-quote__role">المسمى</span></span></figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <script>
+    const styles = [['primary', 'أساسي'], ['neutral', 'محايد'], ['secondary-solid', 'ثانوي'], ['secondary-outline', 'ثانوي بحد'], ['subtle', 'خفيف'], ['transparent', 'شفاف']];
+    const states = [['', 'افتراضي'], ['pressed', 'محدد'], ['disabled', 'معطّل']];
+    const host = document.getElementById('buttons');
+    for (const destructive of [false, true]) {
+      host.insertAdjacentHTML('beforeend', `<h3>${destructive ? 'إجراء خطِر (Destructive)' : 'الأنماط والحالات'}</h3>`);
+      for (const [s, label] of styles) {
+        if (destructive && s === 'neutral') continue;
+        const row = document.createElement('div');
+        row.className = 'row';
+        row.style.marginBlockEnd = 'var(--dga-spacing-md)';
+        for (const [st, stLabel] of states) {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `dga-btn dga-btn--${s}${destructive ? ' dga-btn--destructive' : ''}`;
+          b.textContent = `${label} · ${stLabel}`;
+          if (st === 'pressed') b.setAttribute('aria-pressed', 'true');
+          if (st === 'disabled') b.disabled = true;
+          row.append(b);
+        }
+        host.append(row);
+      }
+    }
+    const root = document.documentElement, btn = document.getElementById('theme');
+    const setTheme = dark => { root.dataset.theme = dark ? 'dark' : 'light'; btn.setAttribute('aria-pressed', String(dark)); btn.textContent = dark ? 'الوضع الفاتح' : 'الوضع الداكن'; };
+    btn.addEventListener('click', () => setTheme(root.dataset.theme !== 'dark'));
+    if (location.hash === '#dark') setTheme(true);
+    const tagColors = [['neutral', 'عام'], ['success', 'مقبول'], ['info', 'قيد المراجعة'], ['warning', 'بانتظار المستندات'], ['error', 'مرفوض']];
+    document.getElementById('tags').innerHTML = tagColors.map(([c, t]) => `<span class="dga-tag dga-tag--${c}">${t}</span>`).join('');
+    document.getElementById('tags-outline').innerHTML = tagColors.map(([c, t]) => `<span class="dga-tag dga-tag--${c} dga-tag--outline">${t}</span>`).join('');
+    const statusColors = [['neutral', 'مسودة'], ['green', 'نشط'], ['blue', 'جديد'], ['yellow', 'معلّق'], ['red', 'منتهي']];
+    document.getElementById('statuses').innerHTML = ['', 'dga-status--inverted', 'dga-status--ghost'].map(v => `<div class="row">${statusColors.map(([c, t]) => `<span class="dga-status dga-status--${c} ${v}"><span class="dga-status__dot" aria-hidden="true"></span>${t}</span>`).join('')}</div>`).join('');
+    const icons = {
+      neutral: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      info: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v5M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      success: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l3 3 5-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>',
+      warning: '<path d="M12 4l9 16H3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v4M12 17v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+      error: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v6M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+    };
+    const svg = (k, cls) => `<span class="${cls}" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[k]}</svg></span>`;
+    const close = cls => `<button type="button" class="dga-btn dga-btn--subtle dga-btn--sm dga-btn--icon ${cls}" aria-label="إغلاق"><svg class="dga-btn__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>`;
+    const kinds = [['neutral', 'تحديث', 'تتوفر خدمة تجديد الجواز إلكترونيًا.'], ['info', 'معلومة', 'ستُرسل النتيجة إلى بريدك خلال يومين.'], ['success', 'تم الإرسال', 'استلمنا طلبك برقم <bdi dir="ltr" style="white-space: nowrap">REQ-2026-0042</bdi>.'], ['warning', 'تنبيه', 'تنتهي صلاحية هويتك خلال 30 يومًا.'], ['error', 'تعذّر الحفظ', 'تحقق من الحقول المظللة ثم أعد المحاولة.']];
+    document.getElementById('notifications').innerHTML = kinds.map(([k, t, d]) => `<div class="dga-notification dga-notification--${k === 'error' ? 'critical' : k}" role="status">${svg(k, 'dga-notification__icon')}<p class="dga-notification__text"><strong>${t}:</strong> ${d} <a href="#h-alert">التفاصيل</a></p>${close('dga-notification__close')}</div>`).join('');
+    document.getElementById('alerts').innerHTML = kinds.map(([k, t, d], i) => `<div class="dga-alert dga-alert--${k}${i % 2 ? ' dga-alert--filled' : ''}" role="${k === 'error' ? 'alert' : 'status'}">${svg(k, 'dga-alert__icon')}<div class="dga-alert__body"><p class="dga-alert__title">${t}</p><p class="dga-alert__text">${d}</p>${i === 4 ? '<div class="dga-alert__actions"><button type="button" class="dga-btn dga-btn--primary dga-btn--md">إعادة المحاولة</button><button type="button" class="dga-btn dga-btn--secondary-outline dga-btn--md">إلغاء</button></div>' : ''}</div>${close('dga-alert__close')}</div>`).join('');
+    document.getElementById('c-ind').indeterminate = true;
+    const note = document.getElementById('f-note'), noteCount = document.getElementById('f-note-c');
+    note.addEventListener('input', () => { noteCount.textContent = `${note.value.length} / ${note.maxLength}`; });
+    if (location.hash === '#ltr') { root.dir = 'ltr'; root.lang = 'en'; }
+  </script>
+</body>
+</html>

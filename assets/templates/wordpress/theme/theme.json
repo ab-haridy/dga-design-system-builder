@@ -1,0 +1,422 @@
+{
+  "$schema": "https://schemas.wp.org/wp/6.6/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "useRootPaddingAwareAlignments": true,
+    "color": {
+      "custom": false,
+      "customGradient": false,
+      "customDuotone": false,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "gradients": [],
+      "duotone": [],
+      "palette": [
+        {
+          "slug": "primary",
+          "name": "الأساسي",
+          "color": "var(--dga-background-primary)"
+        },
+        {
+          "slug": "primary-light",
+          "name": "الأساسي الفاتح",
+          "color": "var(--dga-background-primary-50)"
+        },
+        {
+          "slug": "secondary",
+          "name": "الثانوي",
+          "color": "var(--dga-background-secondary)"
+        },
+        {
+          "slug": "secondary-light",
+          "name": "الثانوي الفاتح",
+          "color": "var(--dga-background-secondary-50)"
+        },
+        {
+          "slug": "tertiary",
+          "name": "الثالث",
+          "color": "var(--dga-background-tertiary)"
+        },
+        {
+          "slug": "tertiary-light",
+          "name": "الثالث الفاتح",
+          "color": "var(--dga-background-tertiary-50)"
+        },
+        {
+          "slug": "body",
+          "name": "خلفية الصفحة",
+          "color": "var(--dga-background-body)"
+        },
+        {
+          "slug": "surface",
+          "name": "خلفية بيضاء",
+          "color": "var(--dga-background-white)"
+        },
+        {
+          "slug": "surface-neutral",
+          "name": "خلفية محايدة",
+          "color": "var(--dga-background-neutral-50)"
+        },
+        {
+          "slug": "text",
+          "name": "النص",
+          "color": "var(--dga-text-default)"
+        },
+        {
+          "slug": "text-display",
+          "name": "العناوين",
+          "color": "var(--dga-text-display)"
+        },
+        {
+          "slug": "text-paragraph",
+          "name": "الفقرات",
+          "color": "var(--dga-text-primary-paragraph)"
+        },
+        {
+          "slug": "text-muted",
+          "name": "النص الثانوي",
+          "color": "var(--dga-text-secondary-paragraph)"
+        },
+        {
+          "slug": "text-on-color",
+          "name": "النص على اللون",
+          "color": "var(--dga-text-oncolor-primary)"
+        },
+        {
+          "slug": "border",
+          "name": "الحد",
+          "color": "var(--dga-border-neutral-primary)"
+        },
+        {
+          "slug": "success",
+          "name": "نجاح",
+          "color": "var(--dga-text-success)"
+        },
+        {
+          "slug": "success-light",
+          "name": "نجاح فاتح",
+          "color": "var(--dga-background-success-50)"
+        },
+        {
+          "slug": "info",
+          "name": "معلومة",
+          "color": "var(--dga-text-info)"
+        },
+        {
+          "slug": "info-light",
+          "name": "معلومة فاتح",
+          "color": "var(--dga-background-info-50)"
+        },
+        {
+          "slug": "warning",
+          "name": "تحذير",
+          "color": "var(--dga-text-warning)"
+        },
+        {
+          "slug": "warning-light",
+          "name": "تحذير فاتح",
+          "color": "var(--dga-background-warning-50)"
+        },
+        {
+          "slug": "error",
+          "name": "خطأ",
+          "color": "var(--dga-text-error)"
+        },
+        {
+          "slug": "error-light",
+          "name": "خطأ فاتح",
+          "color": "var(--dga-background-error-50)"
+        }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "defaultFontSizes": false,
+      "fluid": false,
+      "dropCap": false,
+      "fontStyle": false,
+      "letterSpacing": false,
+      "textDecoration": false,
+      "fontFamilies": [
+        {
+          "slug": "dga-text",
+          "name": "IBM Plex Sans Arabic",
+          "fontFamily": "var(--dga-font-family-text)"
+        }
+      ],
+      "fontSizes": [
+        {
+          "slug": "xs",
+          "name": "صغير جدًا",
+          "size": "var(--dga-text-xs-font-size)"
+        },
+        {
+          "slug": "sm",
+          "name": "صغير",
+          "size": "var(--dga-text-sm-font-size)"
+        },
+        {
+          "slug": "md",
+          "name": "متوسط",
+          "size": "var(--dga-text-md-font-size)"
+        },
+        {
+          "slug": "lg",
+          "name": "كبير",
+          "size": "var(--dga-text-lg-font-size)"
+        },
+        {
+          "slug": "xl",
+          "name": "كبير جدًا",
+          "size": "var(--dga-text-xl-font-size)"
+        },
+        {
+          "slug": "display-xs",
+          "name": "عنوان xs",
+          "size": "var(--dga-display-xs-font-size)"
+        },
+        {
+          "slug": "display-sm",
+          "name": "عنوان sm",
+          "size": "var(--dga-display-sm-font-size)"
+        },
+        {
+          "slug": "display-md",
+          "name": "عنوان md",
+          "size": "var(--dga-display-md-font-size)"
+        },
+        {
+          "slug": "display-lg",
+          "name": "عنوان lg",
+          "size": "var(--dga-display-lg-font-size)"
+        },
+        {
+          "slug": "display-xl",
+          "name": "عنوان xl",
+          "size": "var(--dga-display-xl-font-size)"
+        },
+        {
+          "slug": "display-2xl",
+          "name": "عنوان 2xl",
+          "size": "var(--dga-display-2xl-font-size)"
+        }
+      ]
+    },
+    "spacing": {
+      "customSpacingSize": false,
+      "defaultSpacingSizes": false,
+      "units": [
+        "px",
+        "rem",
+        "%"
+      ],
+      "padding": true,
+      "margin": true,
+      "blockGap": true,
+      "spacingSizes": [
+        {
+          "slug": "xs",
+          "name": "xs",
+          "size": "var(--dga-spacing-xs)"
+        },
+        {
+          "slug": "sm",
+          "name": "sm",
+          "size": "var(--dga-spacing-sm)"
+        },
+        {
+          "slug": "md",
+          "name": "md",
+          "size": "var(--dga-spacing-md)"
+        },
+        {
+          "slug": "lg",
+          "name": "lg",
+          "size": "var(--dga-spacing-lg)"
+        },
+        {
+          "slug": "xl",
+          "name": "xl",
+          "size": "var(--dga-spacing-xl)"
+        },
+        {
+          "slug": "2xl",
+          "name": "2xl",
+          "size": "var(--dga-spacing-2xl)"
+        },
+        {
+          "slug": "3xl",
+          "name": "3xl",
+          "size": "var(--dga-spacing-3xl)"
+        },
+        {
+          "slug": "4xl",
+          "name": "4xl",
+          "size": "var(--dga-spacing-4xl)"
+        },
+        {
+          "slug": "5xl",
+          "name": "5xl",
+          "size": "var(--dga-spacing-5xl)"
+        },
+        {
+          "slug": "6xl",
+          "name": "6xl",
+          "size": "var(--dga-spacing-6xl)"
+        },
+        {
+          "slug": "7xl",
+          "name": "7xl",
+          "size": "var(--dga-spacing-7xl)"
+        },
+        {
+          "slug": "8xl",
+          "name": "8xl",
+          "size": "var(--dga-spacing-8xl)"
+        }
+      ]
+    },
+    "shadow": {
+      "defaultPresets": false,
+      "presets": [
+        {
+          "slug": "xs",
+          "name": "xs",
+          "shadow": "var(--dga-shadow-xs)"
+        },
+        {
+          "slug": "sm",
+          "name": "sm",
+          "shadow": "var(--dga-shadow-sm)"
+        },
+        {
+          "slug": "md",
+          "name": "md",
+          "shadow": "var(--dga-shadow-md)"
+        },
+        {
+          "slug": "lg",
+          "name": "lg",
+          "shadow": "var(--dga-shadow-lg)"
+        },
+        {
+          "slug": "xl",
+          "name": "xl",
+          "shadow": "var(--dga-shadow-xl)"
+        },
+        {
+          "slug": "2xl",
+          "name": "2xl",
+          "shadow": "var(--dga-shadow-2xl)"
+        }
+      ]
+    },
+    "border": {
+      "radius": true,
+      "color": true,
+      "style": true,
+      "width": true
+    },
+    "layout": {
+      "contentSize": "var(--dga-paragraph-max-width)",
+      "wideSize": "var(--dga-container-max-width-desktop)"
+    }
+  },
+  "styles": {
+    "color": {
+      "background": "var(--wp--preset--color--body)",
+      "text": "var(--wp--preset--color--text)"
+    },
+    "typography": {
+      "fontFamily": "var(--wp--preset--font-family--dga-text)",
+      "fontSize": "var(--wp--preset--font-size--md)",
+      "lineHeight": "var(--dga-text-md-line-height)"
+    },
+    "spacing": {
+      "blockGap": "var(--wp--preset--spacing--xl)",
+      "padding": {
+        "left": "var(--dga-container-padding-desktop)",
+        "right": "var(--dga-container-padding-desktop)",
+        "top": "0",
+        "bottom": "0"
+      }
+    },
+    "elements": {
+      "link": {
+        "color": {
+          "text": "var(--dga-link-primary)"
+        },
+        ":hover": {
+          "color": {
+            "text": "var(--dga-link-primary-hovered)"
+          }
+        }
+      },
+      "heading": {
+        "color": {
+          "text": "var(--wp--preset--color--text-display)"
+        },
+        "typography": {
+          "fontWeight": "var(--dga-font-weight-bold)"
+        }
+      },
+      "h1": {
+        "typography": {
+          "fontSize": "var(--dga-display-md-font-size)",
+          "lineHeight": "var(--dga-display-md-line-height)"
+        }
+      },
+      "h2": {
+        "typography": {
+          "fontSize": "var(--dga-display-sm-font-size)",
+          "lineHeight": "var(--dga-display-sm-line-height)"
+        }
+      },
+      "h3": {
+        "typography": {
+          "fontSize": "var(--dga-display-xs-font-size)",
+          "lineHeight": "var(--dga-display-xs-line-height)"
+        }
+      },
+      "h4": {
+        "typography": {
+          "fontSize": "var(--dga-text-xl-font-size)",
+          "lineHeight": "var(--dga-text-xl-line-height)"
+        }
+      },
+      "h5": {
+        "typography": {
+          "fontSize": "var(--dga-text-lg-font-size)",
+          "lineHeight": "var(--dga-text-lg-line-height)"
+        }
+      },
+      "h6": {
+        "typography": {
+          "fontSize": "var(--dga-text-md-font-size)",
+          "lineHeight": "var(--dga-text-md-line-height)"
+        }
+      }
+    },
+    "blocks": {
+      "core/paragraph": {
+        "color": {
+          "text": "var(--wp--preset--color--text-paragraph)"
+        }
+      }
+    }
+  },
+  "templateParts": [
+    {
+      "name": "header",
+      "title": "الترويسة",
+      "area": "header"
+    },
+    {
+      "name": "footer",
+      "title": "التذييل",
+      "area": "footer"
+    }
+  ]
+}

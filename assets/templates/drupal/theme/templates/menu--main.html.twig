@@ -1,0 +1,19 @@
+{#
+/**
+ * @file
+ * Main menu, top level only, with dga-header__item links. The active item gets aria-current="page".
+ */
+#}
+{% if items %}
+  <ul>
+    {% for item in items %}
+      <li>
+        {% set link_attributes = { class: ['dga-header__item'] } %}
+        {% if item.in_active_trail %}
+          {% set link_attributes = link_attributes|merge({ 'aria-current': 'page' }) %}
+        {% endif %}
+        {{ link(item.title, item.url, link_attributes) }}
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

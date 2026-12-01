@@ -1,0 +1,34 @@
+{#
+/**
+ * @file
+ * Form element as .dga-field: label, control, helper text and error text.
+ * Checkboxes and radios keep the label after the control.
+ */
+#}
+{%
+  set classes = [
+    'js-form-item',
+    'form-item',
+    'js-form-type-' ~ type|clean_class,
+    'js-form-item-' ~ name|clean_class,
+    type in ['checkbox', 'radio'] ? 'dga-field--choice' : 'dga-field',
+    disabled == 'disabled' ? 'form-disabled',
+  ]
+%}
+<div{{ attributes.addClass(classes) }}>
+  {% if label_display in ['before', 'invisible'] %}
+    {{ label }}
+  {% endif %}
+  {% if prefix is not empty %}<span class="field-prefix">{{ prefix }}</span>{% endif %}
+  {{ children }}
+  {% if suffix is not empty %}<span class="field-suffix">{{ suffix }}</span>{% endif %}
+  {% if label_display == 'after' %}
+    {{ label }}
+  {% endif %}
+  {% if errors %}
+    <p class="dga-helper-text dga-helper-text--error">{{ errors }}</p>
+  {% endif %}
+  {% if description.content %}
+    <p{{ description.attributes.addClass('dga-helper-text') }}>{{ description.content }}</p>
+  {% endif %}
+</div>

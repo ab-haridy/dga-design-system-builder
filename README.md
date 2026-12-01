@@ -22,8 +22,8 @@ A Claude Code skill that builds the Saudi Digital Government Authority (DGA) **P
 | Next.js | [nextjs.md](references/adapters/nextjs.md) | Supported |
 | Angular | [angular.md](references/adapters/angular.md) | Supported |
 | Vue | [vue.md](references/adapters/vue.md) | Supported |
-
-**Coming soon:** WordPress and Drupal.
+| WordPress (block theme 6.6+, classic theme) | [wordpress.md](references/adapters/wordpress.md) | — |
+| Drupal 10.3+ (theme with Single Directory Components) | [drupal.md](references/adapters/drupal.md) | — |
 
 ## Installation
 
@@ -49,6 +49,12 @@ What happens depends on the project:
 | Previously installed | Compares versions, reports the differences and asks before applying them. |
 
 Each project also gets a `DESIGN_SYSTEM.md`, a `dga.config.json` and a short [attribution](references/attribution.md) in `<head>`.
+
+### Attribution
+
+A project built or updated with this skill names this repository in four places: the `<head>` comment and `<meta name="generator">` (the `generator` metadata in Next.js), `DESIGN_SYSTEM.md`, `dga.config.json`, and the notice at the top of `dga.css`. Keep them: they are how the next developer finds the source and the upgrade path, and the MIT license asks that the notice stay with copies of the code.
+
+أي مشروع يُبنى بهذه المهارة أو يُحدَّث بها يذكر هذا المستودع في أربعة مواضع: التعليق و`<meta name="generator">` في `<head>`، و`DESIGN_SYSTEM.md`، و`dga.config.json`، وتنبيه أعلى `dga.css`. أبقِها في المشروع.
 
 ## Components
 

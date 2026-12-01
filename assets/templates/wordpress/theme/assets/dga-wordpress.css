@@ -1,0 +1,41 @@
+/* Bridge between WordPress core block markup and the dga layer (dga.css).
+ * Loaded after dga.css on the front end and in the editor. It only removes core spacing and
+ * resets that fight the dga components, and lays out the theme's own page regions. Every value is a token. */
+
+/* Page: footer at the bottom of short pages. */
+.wp-site-blocks { display: flex; flex-direction: column; min-block-size: 100vh; }
+.wp-site-blocks > .dga-wp-main { flex: 1; }
+.wp-site-blocks > * { margin-block: 0; }
+
+/* Header and footer are full width; core flow-layout margins do not apply inside them. */
+.dga-header *, .dga-footer * { margin-block: 0; }
+.dga-header .wp-block-site-title { font-size: var(--dga-text-lg-font-size); line-height: var(--dga-text-lg-line-height); font-weight: var(--dga-font-weight-bold); }
+.dga-header .wp-block-site-title a { color: var(--dga-text-primary-sa-flag); text-decoration: none; }
+
+/* Core navigation inside the header: let the dga-header rules do the layout. */
+.dga-header .wp-block-navigation { gap: 0; }
+.dga-header .wp-block-navigation__container { gap: 0; align-items: stretch; }
+.dga-header .wp-block-navigation .wp-block-navigation-item { display: flex; }
+.dga-header .wp-block-navigation .wp-block-navigation-item__content.dga-header__item { display: inline-flex; color: var(--dga-text-default); }
+.dga-header .wp-block-navigation .wp-block-navigation-item__content.dga-header__item[aria-current="page"] { color: var(--dga-text-oncolor-primary); }
+@media (max-width: 959px) {
+  .dga-header .wp-block-navigation__container { flex-direction: column; inline-size: 100%; }
+  .dga-header .wp-block-navigation .wp-block-navigation-item__content.dga-header__item { display: flex; }
+}
+
+/* Footer list: no bullets or indent from core list styles. */
+.dga-footer .wp-block-list { padding-inline-start: 0; }
+
+/* Main region. */
+.dga-wp-main { padding-block: var(--dga-section-padding); }
+.dga-wp-main > * { margin-block: 0; }
+.dga-wp-main > * + * { margin-block-start: var(--dga-section-gap); }
+.dga-wp-hero h1 { margin-block: 0 var(--dga-spacing-md); letter-spacing: var(--dga-display-md-letter-spacing); }
+.dga-wp-lead { margin-block: 0 var(--dga-spacing-3xl); max-inline-size: var(--dga-paragraph-max-width); font-size: var(--dga-text-xl-font-size); line-height: var(--dga-text-xl-line-height); }
+.dga-wp-section > h2 { margin-block: 0 var(--dga-spacing-xl); }
+.dga-wp-cards { gap: var(--dga-spacing-3xl); }
+.dga-card *, .dga-alert * { margin-block: 0; }
+@media (max-width: 599px) {
+  .dga-wp-hero h1 { font-size: var(--dga-display-xs-font-size); line-height: var(--dga-display-xs-line-height); letter-spacing: 0; }
+  .dga-wp-lead { font-size: var(--dga-text-lg-font-size); line-height: var(--dga-text-lg-line-height); }
+}

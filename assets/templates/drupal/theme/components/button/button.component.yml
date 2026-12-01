@@ -1,0 +1,23 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Button
+description: 'Platforms Code button (dga-btn). A link when url is set, otherwise a <button>. See references/components/button.md in the skill.'
+props:
+  type: object
+  required: [label]
+  properties:
+    label: { type: string, title: Label }
+    url: { type: string, title: 'Link URL' }
+    variant:
+      type: string
+      title: Variant
+      enum: [primary, neutral, secondary-solid, secondary-outline, subtle, transparent]
+      default: primary
+    size:
+      type: string
+      enum: [lg, md, sm]
+      default: lg
+    destructive: { type: boolean, default: false }
+    button_type:
+      type: string
+      enum: [button, submit, reset]
+      default: button

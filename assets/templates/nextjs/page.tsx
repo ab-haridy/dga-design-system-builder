@@ -10,6 +10,7 @@ const services = [
 export default function Home() {
   return (
     <>
+      <a className="dga-skip-link" href="#main">تخطَّ إلى المحتوى</a>
       <header className="dga-header dga-header--divider">
         <div className="dga-header__inner">
           <Link className={`dga-header__logo ${styles.logo}`} href="/">{"{{site_name}}"}</Link>
@@ -32,7 +33,7 @@ export default function Home() {
         </div>
       </header>
 
-      <main className={styles.main}>
+      <main className={styles.main} id="main" tabIndex={-1}>
         <section aria-labelledby="hero-title">
           <h1 id="hero-title" className={styles.title}>
             مرحبًا بك في {"{{site_name}}"}

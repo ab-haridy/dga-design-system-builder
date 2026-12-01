@@ -65,3 +65,7 @@ Tailwind 3: the mapping from `dga-tailwind.css` in `tailwind.config` `theme.exte
 ## Verify
 
 `ng build` and `ng test --watch=false` pass. Serve `dist/<project>/browser/` (`python3 -m http.server`) and check `/` and `/dga/dga-demo.html` at 1280 and 390 px, light and dark: fonts from `/media/`, no failed requests, no console errors, no horizontal scroll, the mobile menu opens and closes, `<meta name="generator">` present.
+
+## Troubleshooting
+
+- `npm install` fails with `Cannot read properties of null (reading 'edgesOut')`: a bug in npm 10.9.x, not in the project. Install with `npx npm@11 install`, or update npm.

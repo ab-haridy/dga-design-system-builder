@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: upgrade-html
+expected_outcome: |
+  The skill detects the previous install (dga.config.json 0.9.0), reports only the differences from the current version (one changed token, one added token, the new skip-link component CSS, outdated attribution), edits nothing and asks before applying.
+context:
+  scaffold_script: place-files.sh

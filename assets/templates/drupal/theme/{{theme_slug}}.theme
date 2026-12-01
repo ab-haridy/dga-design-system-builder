@@ -1,0 +1,82 @@
+<?php
+
+/**
+ * @file
+ * Theme functions for the Platforms Code (DGA) design system.
+ * Written by the DGA design system builder skill. See DESIGN_SYSTEM.md.
+ */
+
+/**
+ * Implements hook_preprocess_page().
+ *
+ * The header and footer print the site name, so the page template needs it.
+ */
+function {{theme_slug}}_preprocess_page(array &$variables): void {
+  $variables['site_name'] = \Drupal::config('system.site')->get('name');
+  $variables['front_url'] = \Drupal\Core\Url::fromRoute('<front>')->toString();
+}
+
+/**
+ * Implements hook_preprocess_page__front().
+ */
+function {{theme_slug}}_preprocess_page__front(array &$variables): void {
+  $path = \Drupal::service('extension.list.theme')->getPath('{{theme_slug}}');
+  $variables['demo_url'] = base_path() . $path . '/assets/dga/dga-demo.html';
+}
+
+/**
+ * Implements hook_preprocess_input().
+ *
+ * Buttons become dga-btn (Drupal's primary button stays primary, others are outline).
+ * Text-like inputs become dga-input__field; input.html.twig wraps them in .dga-input.
+ */
+function {{theme_slug}}_preprocess_input(array &$variables): void {
+  $type = $variables['element']['#type'] ?? '';
+  $attributes = &$variables['attributes'];
+  $classes = $attributes['class'] ?? [];
+  if (in_array($type, ['submit', 'button'], TRUE)) {
+    // Drupal marks the main action with #button_type 'primary'; many core forms only give it the id edit-submit.
+    $is_primary = in_array('button--primary', $classes, TRUE)
+      || ($variables['element']['#button_type'] ?? '') === 'primary'
+      || ($variables['element']['#id'] ?? '') === 'edit-submit';
+    $attributes['class'][] = 'dga-btn';
+    if (!$is_primary) {
+      $attributes['class'][] = 'dga-btn--secondary-outline';
+    }
+  }
+  elseif (in_array($type, ['textfield', 'email', 'password', 'tel', 'url', 'number', 'search', 'date', 'entity_autocomplete', 'machine_name', 'password_confirm'], TRUE)) {
+    $attributes['class'][] = 'dga-input__field';
+    $variables['dga_wrap'] = TRUE;
+    if (!empty($variables['element']['#errors'])) {
+      $variables['dga_error'] = TRUE;
+    }
+  }
+  elseif (in_array($type, ['checkbox', 'radio'], TRUE)) {
+    $attributes['class'][] = 'dga-' . $type;
+  }
+}
+
+/**
+ * Implements hook_preprocess_select() and hook_preprocess_textarea().
+ */
+function {{theme_slug}}_preprocess_select(array &$variables): void {
+  $variables['attributes']['class'][] = 'dga-input__field';
+}
+
+function {{theme_slug}}_preprocess_textarea(array &$variables): void {
+  $variables['attributes']['class'][] = 'dga-input__field';
+}
+
+/**
+ * Implements hook_preprocess_menu_local_task().
+ *
+ * Page tabs (View, Edit, Log in, Reset password) as small neutral dga buttons; the current tab is selected.
+ */
+function {{theme_slug}}_preprocess_menu_local_task(array &$variables): void {
+  $classes = ['dga-btn', 'dga-btn--neutral', 'dga-btn--sm'];
+  if (!empty($variables['is_active'])) {
+    $classes[] = 'is-selected';
+    $variables['link']['#options']['attributes']['aria-current'] = 'page';
+  }
+  $variables['link']['#options']['attributes']['class'] = $classes;
+}

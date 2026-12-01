@@ -1,0 +1,16 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Card
+description: 'Platforms Code card (dga-card). See references/components/card.md in the skill.'
+props:
+  type: object
+  required: [title]
+  properties:
+    title: { type: string, title: Title }
+    url: { type: string, title: 'Title link' }
+    description: { type: string, title: Description }
+    heading_level: { type: integer, enum: [2, 3, 4], default: 3 }
+    shadow: { type: boolean, default: true }
+slots:
+  footer:
+    title: Actions
+    description: 'Actions under the text, for example buttons.'

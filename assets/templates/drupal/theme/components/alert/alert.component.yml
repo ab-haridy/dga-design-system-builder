@@ -1,0 +1,11 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Alert
+description: 'Platforms Code inline alert (dga-alert). See references/components/alert.md in the skill.'
+props:
+  type: object
+  properties:
+    variant: { type: string, enum: [info, success, warning, error], default: info }
+    title: { type: string, title: Title }
+slots:
+  text:
+    title: Text

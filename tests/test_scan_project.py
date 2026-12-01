@@ -175,6 +175,20 @@ class Scanning(unittest.TestCase):
             report = scan(root)
         self.assertEqual((report["files_scanned"], report["colors"]["distinct"]), (0, 0))
 
+    def test_angular_inline_template_and_styles(self):
+        component = ('import { Component } from "@angular/core";\n'
+                     '@Component({\n  selector: "app-x",\n'
+                     '  template: `<nav class="navbar"><button class="btn btn-primary">x</button></nav>`,\n'
+                     '  styles: [`.card { float: left; color: #198754; }`],\n})\nexport class X {}\n')
+        tmp, root = make_project({"src/app/x.ts": component})
+        with tmp:
+            report = scan(root)
+        physical = report["direction"]["physical_properties"]
+        self.assertEqual(physical["float: left"]["locations"], ["src/app/x.ts:5"])
+        classes = {i["class"]: i["markup"] for group in report["components"].values() for i in group}
+        self.assertEqual((classes["navbar"], classes["btn-primary"]), (1, 1))
+        self.assertIn("#198754", [c["value"] for c in report["colors"]["values"]])
+
 
 if __name__ == "__main__":
     unittest.main()

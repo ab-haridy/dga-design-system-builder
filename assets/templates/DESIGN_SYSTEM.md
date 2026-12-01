@@ -7,8 +7,8 @@
 
 | الملف | المحتوى |
 | --- | --- |
-| `{{css_path}}/dga.css` | الخطوط والرموز (tokens) والمكونات في ملف واحد |
-| `{{css_path}}/fonts/` | IBM Plex Sans Arabic وIBM Plex Sans (رخصة OFL) |
+| `{{dga_path}}/css/dga.css` | الخطوط والرموز (tokens) والمكونات في ملف واحد |
+| `{{dga_path}}/fonts/` | IBM Plex Sans Arabic وIBM Plex Sans (رخصة OFL) |
 {{extra_files}}
 
 لا تعدّل `dga.css` مباشرة؛ أعد تشغيل المهارة للترقية.

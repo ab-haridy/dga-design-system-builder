@@ -1,0 +1,41 @@
+{#
+/**
+ * @file
+ * Page layout: dga header, main region, dga footer.
+ * The main menu block (primary_menu region) renders as .dga-header__nav, see block--system-menu-block--main.html.twig.
+ */
+#}
+<div class="dga-page">
+  <header class="dga-header dga-header--divider">
+    <div class="dga-header__inner">
+      <a class="dga-header__logo" href="{{ front_url }}" rel="home"><span class="dga-site-name">{{ site_name }}</span></a>
+      {{ page.primary_menu }}
+      <ul class="dga-header__actions">
+        <li><button class="dga-header__item dga-header__item--icon dga-header__toggle" type="button" aria-expanded="false" aria-controls="dga-main-nav" aria-label="{{ 'Menu'|t }}" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></button></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="main-content" class="dga-main" tabindex="-1">
+    {{ page.breadcrumb }}
+    {{ page.highlighted }}
+    {{ page.help }}
+    {% block content %}
+      {{ page.content }}
+    {% endblock %}
+  </main>
+
+  <footer class="dga-footer">
+    <div class="dga-footer__inner">
+      {% if page.footer_top %}
+        <div class="dga-footer__columns">{{ page.footer_top }}</div>
+      {% endif %}
+      <div class="dga-footer__bottom">
+        <div class="dga-footer__meta">
+          <ul class="dga-footer__links"><li><a href="#">سياسة الخصوصية</a></li><li><a href="#">شروط الاستخدام</a></li></ul>
+          <p class="dga-footer__copyright">جميع الحقوق محفوظة © {{ 'now'|date('Y') }} {{ site_name }}</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

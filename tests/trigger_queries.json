@@ -1,0 +1,23 @@
+[
+  {"query": "عندنا موقع بلدية مبني بـ Next.js وطلبوا منا يكون متوافق مع كود المنصات قبل التدشين الشهر الجاي، تقدر تشوف وش يحتاج؟ المشروع في ~/work/baladiya-portal", "should_trigger": true},
+  {"query": "طبق الهوية الرقمية الحكومية على ثيم الووردبريس حقنا (wp-content/themes/agency-v2) — الالوان والخطوط والاتجاه من اليمين", "should_trigger": true},
+  {"query": "I'm building a new Angular app for a Saudi ministry's e-services. Set up the DGA Platforms Code design system from scratch: tokens, Arabic font, RTL, dark mode.", "should_trigger": true},
+  {"query": "can u make this vue project follow the saudi gov design system (DGA)? the client said they'll audit it against platformscode", "should_trigger": true},
+  {"query": "هيئة الحكومة الرقمية ارسلت ملاحظات ان موقعنا ما يطابق نظام التصميم الحكومي. الموقع HTML عادي في مجلد public_html. ابغى تقرير بالتغييرات اول قبل ما تعدل شي", "should_trigger": true},
+  {"query": "We installed the Platforms Code design system on our Drupal theme last spring with your skill — is there a newer version and what changed?", "should_trigger": true},
+  {"query": "انشئ ثيم دروبال جديد لجهة حكومية سعودية بنظام كود المنصات، اسم الآلة agency_gov", "should_trigger": true},
+  {"query": "our gov portal fails the DGA compliance checklist on colors and typography; the frontend is React/Next 14 with Tailwind 3. fix the design layer to match the official tokens", "should_trigger": true},
+  {"query": "ابدأ لي مشروع موقع حكومي ثابت (HTML/CSS) بصفحة رئيسية وصفحة خدمات، ويكون على كود المنصات بالكامل", "should_trigger": true},
+  {"query": "أضف وضع داكن لموقعنا المبني على كود المنصات، الألوان الحالية في assets/dga/css/dga.css", "should_trigger": true},
+
+  {"query": "اكتب لي سياسة خصوصية لموقع جهة حكومية سعودية متوافقة مع نظام حماية البيانات الشخصية", "should_trigger": false},
+  {"query": "convert this Figma frame of our ministry landing page to a React component with Tailwind — no specific design system, just match the mockup pixel-perfect", "should_trigger": false},
+  {"query": "موقعنا الحكومي بطيء في التحميل، النتيجة في PageSpeed 38 على الجوال. وش الأسباب المحتملة؟ الموقع Next.js على Vercel", "should_trigger": false},
+  {"query": "Set up Material UI with RTL support and an Arabic font in my Next.js app for a Kuwaiti bank", "should_trigger": false},
+  {"query": "عندي نظام تصميم خاص بشركتنا (Figma tokens) وأبغى أحوله لمتغيرات CSS وTailwind config", "should_trigger": false},
+  {"query": "what are the WCAG 2.1 AA contrast requirements for large text vs normal text? quick answer please", "should_trigger": false},
+  {"query": "ترجم ملفات الترجمة في تطبيق Angular من الإنجليزي للعربي (src/assets/i18n/en.json) وخلّ المصطلحات رسمية", "should_trigger": false},
+  {"query": "build me a WordPress plugin that adds an Absher login button to the login page", "should_trigger": false},
+  {"query": "راجع كود صفحة تسجيل الدخول في بوابتنا الحكومية من ناحية الأمان: حقن SQL و CSRF وتخزين كلمات المرور", "should_trigger": false},
+  {"query": "Write a project proposal for a Saudi government agency website redesign, including timeline and budget sections", "should_trigger": false}
+]

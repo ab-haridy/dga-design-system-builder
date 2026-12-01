@@ -1,0 +1,11 @@
+{% set classes = [
+  'dga-btn',
+  variant and variant != 'primary' ? 'dga-btn--' ~ variant,
+  size and size != 'lg' ? 'dga-btn--' ~ size,
+  destructive ? 'dga-btn--destructive',
+]|filter(c => c) %}
+{% if url %}
+  <a class="{{ classes|join(' ') }}" href="{{ url }}">{{ label }}</a>
+{% else %}
+  <button class="{{ classes|join(' ') }}" type="{{ button_type|default('button') }}">{{ label }}</button>
+{% endif %}

@@ -1,0 +1,10 @@
+{#
+/**
+ * @file
+ * Regions without a wrapper element, so an empty region adds no row to the page grid.
+ * Do not render content to a string here: that breaks Drupal's lazy-render placeholders.
+ */
+#}
+{% if content %}
+  {{ content }}
+{% endif %}

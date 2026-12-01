@@ -71,6 +71,9 @@ RE_HTML_TAG = re.compile(r"<html\b([^>]*)>", re.I)
 RE_ATTR = re.compile(r"\b(lang|dir)\s*=\s*[{\"']*([\w-]*)", re.I)
 RE_PHYSICAL = re.compile(r"(?<![\w-])(margin-left|margin-right|padding-left|padding-right|border-left|border-right"
                          r"|left|right|text-align\s*:\s*(?:left|right)|float\s*:\s*(?:left|right))\s*:?", re.I)
+# React style objects: style={{ marginLeft: 12, textAlign: "left" }}
+RE_PHYSICAL_JS = re.compile(r"\b(marginLeft|marginRight|paddingLeft|paddingRight|borderLeft|borderRight"
+                            r"|textAlign\s*:\s*[\"']?(?:left|right)|float\s*:\s*[\"'](?:left|right))\s*:?")
 RE_MEDIA = re.compile(r"@media[^{]*?\((min|max)-width\s*:\s*([\d.]+)(px|em|rem)\)", re.I)
 RE_CLASS_ATTR = re.compile(r"\b(?:class|className)\s*=\s*[{\"'`]+([^\"'`}]+)", re.I)
 RE_SELECTOR_BLOCK = re.compile(r"([^{}@;]+)\{", re.S)
@@ -273,6 +276,12 @@ class Scan:
             self.css(text, start, end, rel, suffix)
         if suffix in MARKUP:
             self.markup(text, rel)
+        if suffix == ".ts" and "@Component" in text:
+            self.angular_inline(text, rel)
+        if suffix in {".jsx", ".tsx"}:
+            for m in RE_PHYSICAL_JS.finditer(text):
+                prop = re.sub(r"([a-z])([A-Z])", r"\1-\2", re.sub(r"\s*:\s*[\"']?", ": ", m.group(1))).lower()
+                self.physical[prop].append(self.loc(rel, text, m.start()))
         for m in RE_GOOGLE.finditer(text):
             for family in re.findall(r"family=([^&]+)", m.group(1).replace("&amp;", "&")):
                 self.google_fonts.update(f.split(":")[0].replace("+", " ") for f in family.split("|"))
@@ -340,6 +349,21 @@ class Scan:
         for m in re.finditer(r"outline\s*:\s*(?:none|0)\b", chunk):
             self.add_list(self.outline_none, self.loc(rel, text, start + m.start()))
 
+    def angular_inline(self, text, rel):
+        """Angular components keep markup in template: `…` and CSS in styles: [`…`] or styles: `…`."""
+        def blank_outside(spans):
+            keep = [False] * len(text)
+            for a, b in spans:
+                keep[a:b] = [True] * (b - a)
+            return "".join(c if k or c == "\n" else " " for c, k in zip(text, keep))
+        templates = [m.span(1) for m in re.finditer(r"\btemplate\s*:\s*`(.*?)`", text, re.S)]
+        if templates:
+            self.markup(blank_outside(templates), rel)
+        styles = [m.span(1) for block in re.finditer(r"\bstyles\s*:\s*(\[.*?\]|`.*?`)", text, re.S)
+                  for m in re.finditer(r"`(.*?)`", text[:block.end()]) if m.start() >= block.start()]
+        for start, end in styles:
+            self.css(text, start, end, rel, ".css")
+
     def markup(self, text, rel):
         for m in RE_HTML_TAG.finditer(text):
             attrs = {k.lower(): v for k, v in RE_ATTR.findall(m.group(1))}
@@ -405,6 +429,15 @@ def report(scan, prims, roles, top):
     }
 
 
+def scan(root, max_locations=5, top=60):
+    """Scan ROOT and return the report dict (what main() prints)."""
+    prims, roles = load_palette()
+    result = Scan(Path(root), max_locations)
+    for path, rel, suffix in source_files(Path(root)):
+        result.file(path, rel, suffix)
+    return report(result, prims, roles, top)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("project", nargs="?", default=".")
@@ -414,11 +447,7 @@ def main():
     root = Path(args.project).resolve()
     if not root.is_dir():
         sys.exit(f"not a folder: {root}")
-    prims, roles = load_palette()
-    scan = Scan(root, args.max_locations)
-    for path, rel, suffix in source_files(root):
-        scan.file(path, rel, suffix)
-    print(json.dumps(report(scan, prims, roles, args.top), ensure_ascii=False, indent=2))
+    print(json.dumps(scan(root, args.max_locations, args.top), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":

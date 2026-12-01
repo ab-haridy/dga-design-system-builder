@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import attribution as a  # noqa: E402
 
 DATE = "2026-10-27"
-GEN = f'<meta name="generator" content="{a.NAME} {a.VERSION}">'
+GEN = f'<meta name="generator" content="{a.GENERATOR}">'
 
 
 def run(files, stack, apply=True, given=None):
@@ -70,7 +70,7 @@ class Attribution(unittest.TestCase):
         tmp, root, steps = run({"app/layout.tsx": layout}, "nextjs")
         with tmp:
             text = (root / "app/layout.tsx").read_text(encoding="utf-8")
-            self.assertIn(f'generator: "{a.NAME} {a.VERSION}"', text)
+            self.assertIn(f'generator: "{a.GENERATOR}"', text)
             self.assertIn('title: "x"', text)
             self.assertEqual(a.plan(root, "nextjs", DATE, None)[0]["action"], "unchanged")
 
@@ -116,6 +116,15 @@ class Attribution(unittest.TestCase):
         tmp, root, steps = run({"agency.info.yml": "type: theme"}, "drupal")
         with tmp:
             self.assertEqual(steps[0]["action"], "manual")
+
+    def test_head_mentioned_in_comments_is_skipped(self):
+        twig = ("{#\n * Copied so the attribution can sit in <head>.\n#}\n<!-- not this <head> either -->\n"
+                "<!DOCTYPE html>\n<html>\n  <head>\n    <title>x</title>\n  </head>\n</html>\n")
+        tmp, root, _ = run({"templates/html.html.twig": twig}, "drupal")
+        with tmp:
+            text = (root / "templates/html.html.twig").read_text(encoding="utf-8")
+            self.assertLess(text.index("  <head>"), text.index(GEN))
+            self.assertLess(text.index(GEN), text.index("<title>"))
 
 
 if __name__ == "__main__":

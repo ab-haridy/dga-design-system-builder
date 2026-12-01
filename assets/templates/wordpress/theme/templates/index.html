@@ -1,0 +1,29 @@
+<!-- wp:template-part {"slug":"header","tagName":"div","className":"dga-wp-header"} /-->
+
+<!-- wp:group {"tagName":"main","className":"dga-wp-main","layout":{"type":"constrained","contentSize":"var(--dga-container-max-width-desktop)"}} -->
+<main class="wp-block-group dga-wp-main"><!-- wp:query {"queryId":1,"query":{"perPage":10,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","inherit":true}} -->
+<div class="wp-block-query"><!-- wp:post-template -->
+<!-- wp:group {"tagName":"article","className":"dga-card","layout":{"type":"default"}} -->
+<article class="wp-block-group dga-card"><!-- wp:group {"className":"dga-card__body","layout":{"type":"default"}} -->
+<div class="wp-block-group dga-card__body"><!-- wp:post-title {"level":2,"isLink":true,"className":"dga-card__title"} /-->
+
+<!-- wp:post-excerpt {"className":"dga-card__description"} /--></div>
+<!-- /wp:group --></article>
+<!-- /wp:group -->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous /-->
+<!-- wp:query-pagination-numbers /-->
+<!-- wp:query-pagination-next /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>لا يوجد محتوى بعد.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
+<!-- /wp:query --></main>
+<!-- /wp:group -->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div","className":"dga-wp-footer"} /-->

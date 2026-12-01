@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Input. Text-like inputs are wrapped in .dga-input (see hook_preprocess_input in the .theme file).
+ */
+#}
+{% if dga_wrap %}
+  <div class="dga-input{{ dga_error ? ' dga-input--error' }}"><input{{ attributes }} />{{ children }}</div>
+{% else %}
+  <input{{ attributes }} />{{ children }}
+{% endif %}

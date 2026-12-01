@@ -1,0 +1,6 @@
+<div class="dga-alert dga-alert--{{ variant|default('info') }}">
+  <div class="dga-alert__body">
+    {% if title %}<p class="dga-alert__title">{{ title }}</p>{% endif %}
+    <p class="dga-alert__text">{% block text %}{% endblock %}</p>
+  </div>
+</div>
