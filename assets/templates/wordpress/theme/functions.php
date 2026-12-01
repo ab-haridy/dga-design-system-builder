@@ -8,7 +8,7 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('DGA_THEME_VERSION', '1.1.0');
+define('DGA_THEME_VERSION', '1.1.1');
 
 /** Front end: the design system first, then the WordPress bridge, then the theme's own style.css. */
 add_action('wp_enqueue_scripts', function () {

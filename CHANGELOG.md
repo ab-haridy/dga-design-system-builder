@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.1.1 — 2026-12-01
+
+Fixes found by running the skill on a real Next.js 13 + Tailwind 3 + shadcn/ui project.
+
+### Fixed
+- `detect_stack.py`: a Next.js project is on the app router only when `app/layout.*` exists; an `app/` folder that holds only CSS is the pages router.
+- `report.py`: Tailwind version printed as text, Tailwind 4 detection, and the pages-router wiring file (`pages/_app`).
+- `scan_project.py`: JavaScript member names in JSX/TSX are no longer read as CSS classes, `className={variable}` is ignored, and a `lang`/`dir` set from code is reported as dynamic.
+
+### Added
+- Physical Tailwind utilities (`ml-`, `mr-`, `pl-`, `pr-`, `left-`, `right-`, `text-left` …) are counted, each with its logical replacement.
+- shadcn/ui awareness: the report proposes mapping `tailwind.config` colors to `var(--dga-…)`, and `references/adapters/nextjs.md` has the full mapping.
+- The report shows the 15 most used colors and puts the full color table in an appendix.
+
 ## 1.1.0 — 2026-12-01
 
 ### Added

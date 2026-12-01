@@ -1,6 +1,6 @@
 # dga.css: fonts + tokens + components (copied by copy_assets.py). dga-drupal.css: Drupal markup bridge.
 dga:
-  version: 1.1.0
+  version: 1.1.1
   css:
     base:
       assets/dga/css/dga.css: { preprocess: false }

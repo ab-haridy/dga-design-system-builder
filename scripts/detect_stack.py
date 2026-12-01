@@ -75,7 +75,8 @@ def detect(root):
 
     # --- JavaScript frameworks ---
     if "next" in deps:
-        app_dir = (root / "app").is_dir() or (root / "src" / "app").is_dir()
+        # The app router needs a root layout; an app/ folder that only holds CSS (common with shadcn) is not one.
+        app_dir = any((root / d / f"layout.{e}").exists() for d in ("app", "src/app") for e in ("tsx", "jsx", "ts", "js"))
         add("nextjs", f"package.json: next {deps['next']}", deps["next"], "app" if app_dir else "pages")
     if "@angular/core" in deps:
         add("angular", f"package.json: @angular/core {deps['@angular/core']}", deps["@angular/core"])

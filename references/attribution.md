@@ -5,12 +5,12 @@ Every project the skill builds or updates carries a short attribution in `<head>
 ```html
 <!-- dga-design-system-builder:start
   نظام التصميم: مبني وفق معايير هيئة الحكومة الرقمية (DGA)
-  Built with: dga-design-system-builder v1.1.0
+  Built with: dga-design-system-builder v1.1.1
   Source: https://github.com/ab-haridy/dga-design-system-builder
-  Stack: nextjs | Tokens: v1.1.0 | Installed: 2026-10-27
+  Stack: nextjs | Tokens: v1.1.1 | Installed: 2026-10-27
   Docs: DESIGN_SYSTEM.md
 dga-design-system-builder:end -->
-<meta name="generator" content="dga-design-system-builder 1.1.0 (https://github.com/ab-haridy/dga-design-system-builder)">
+<meta name="generator" content="dga-design-system-builder 1.1.1 (https://github.com/ab-haridy/dga-design-system-builder)">
 ```
 
 - The markers let a later run replace the block instead of adding a second one.
@@ -48,7 +48,7 @@ python3 scripts/attribution.py PROJECT --stack STACK --apply    # writes
 | Angular | `src/index.html` | same |
 | Vue (Vite) | `index.html` | same |
 | Vue (Nuxt) | `nuxt.config` | manual: `app.head.meta` with the generator |
-| Next.js, app router | `app/layout.(tsx|jsx)` | `generator: "dga-design-system-builder 1.1.0 (https://github.com/ab-haridy/dga-design-system-builder)", // dga-design-system-builder` in `export const metadata`; adds the export when missing |
+| Next.js, app router | `app/layout.(tsx|jsx)` | `generator: "dga-design-system-builder 1.1.1 (https://github.com/ab-haridy/dga-design-system-builder)", // dga-design-system-builder` in `export const metadata`; adds the export when missing |
 | Next.js, pages router | `pages/_document.(tsx|jsx)` | `<meta name="generator" …/>` inside `<Head>` |
 | WordPress | theme `functions.php` | a `wp_head` action (priority 1) that prints the comment and the meta, between `// …:start` and `// …:end` |
 | Drupal | theme `templates/html.html.twig` | comment + meta after `<head>`; if the theme has no copy of the template, copy it from core first (manual) |

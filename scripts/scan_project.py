@@ -68,14 +68,22 @@ RE_FONT_FACE = re.compile(r"@font-face\s*{[^}]*?font-family\s*:\s*['\"]?([^;'\"]
 RE_GOOGLE = re.compile(r"fonts\.googleapis\.com/css2?\?([^\"'>\s]+)", re.I)
 RE_NEXT_FONT = re.compile(r"import\s*{([^}]+)}\s*from\s*['\"]next/font/(google|local)['\"]")
 RE_HTML_TAG = re.compile(r"<html\b([^>]*)>", re.I)
-RE_ATTR = re.compile(r"\b(lang|dir)\s*=\s*[{\"']*([\w-]*)", re.I)
+RE_ATTR = re.compile(r"\b(lang|dir)\s*=\s*(\{\s*[\"'`]?|[\"'])?([\w-]*)", re.I)
 RE_PHYSICAL = re.compile(r"(?<![\w-])(margin-left|margin-right|padding-left|padding-right|border-left|border-right"
                          r"|left|right|text-align\s*:\s*(?:left|right)|float\s*:\s*(?:left|right))\s*:?", re.I)
 # React style objects: style={{ marginLeft: 12, textAlign: "left" }}
 RE_PHYSICAL_JS = re.compile(r"\b(marginLeft|marginRight|paddingLeft|paddingRight|borderLeft|borderRight"
                             r"|textAlign\s*:\s*[\"']?(?:left|right)|float\s*:\s*[\"'](?:left|right))\s*:?")
+# Tailwind utilities with a physical side, and their logical replacement (Tailwind 3.3+).
+RE_PHYSICAL_UTIL = re.compile(r"(?<![\w-])-?(ml|mr|pl|pr|left|right|rounded-[lr]|rounded-[tb][lr]|border-[lr]|scroll-m[lr]|scroll-p[lr])-[\w./\[\]#%-]+|(?<![\w-])(text-left|text-right|border-[lr]|float-left|float-right)(?![\w-])")
+LOGICAL_UTIL = {"ml": "ms", "mr": "me", "pl": "ps", "pr": "pe", "left": "start", "right": "end", "rounded-l": "rounded-s",
+                "rounded-r": "rounded-e", "rounded-tl": "rounded-ss", "rounded-tr": "rounded-se", "rounded-bl": "rounded-es",
+                "rounded-br": "rounded-ee", "border-l": "border-s", "border-r": "border-e", "scroll-ml": "scroll-ms",
+                "scroll-mr": "scroll-me", "scroll-pl": "scroll-ps", "scroll-pr": "scroll-pe", "text-left": "text-start",
+                "text-right": "text-end", "float-left": "float-start", "float-right": "float-end"}
 RE_MEDIA = re.compile(r"@media[^{]*?\((min|max)-width\s*:\s*([\d.]+)(px|em|rem)\)", re.I)
-RE_CLASS_ATTR = re.compile(r"\b(?:class|className)\s*=\s*[{\"'`]+([^\"'`}]+)", re.I)
+# class="…", className="…", className={"…"} or className={`…`}; not className={someVariable}.
+RE_CLASS_ATTR = re.compile(r"\b(?:class|className)\s*=\s*(?:\{\s*)?[\"'`]([^\"'`}]+)", re.I)
 RE_SELECTOR_BLOCK = re.compile(r"([^{}@;]+)\{", re.S)
 RE_IMG = re.compile(r"<img\b[^>]*>", re.I)
 COMPONENTS = {
@@ -246,6 +254,7 @@ class Scan:
         self.google_fonts, self.next_fonts = set(), set()
         self.font_sizes = defaultdict(list)
         self.html_tags, self.physical = [], defaultdict(list)
+        self.physical_utils = defaultdict(list)
         self.breakpoints = defaultdict(int)
         self.classes = defaultdict(lambda: defaultdict(int))
         self.global_selectors, self.important, self.dark_mode = defaultdict(list), [], []
@@ -328,7 +337,10 @@ class Scan:
         for m in RE_MEDIA.finditer(chunk):
             px = float(m.group(2)) * (16 if m.group(3) in ("em", "rem") else 1)
             self.breakpoints[f"{m.group(1)}-width {px:g}px"] += 1
-        for m in RE_SELECTOR_BLOCK.finditer(chunk):
+        # In JSX/TSX the whole file is scanned for values; selectors there would be JS member names
+        # (.getHeaderGroups, .FormEvent), not CSS. Classes in JSX are counted from className instead.
+        selectors = [] if suffix in {".jsx", ".tsx"} else RE_SELECTOR_BLOCK.finditer(chunk)
+        for m in selectors:
             at = start + m.start(1) + len(m.group(1)) - len(m.group(1).lstrip())
             for sel in m.group(1).split(","):
                 sel = sel.strip()
@@ -366,10 +378,14 @@ class Scan:
 
     def markup(self, text, rel):
         for m in RE_HTML_TAG.finditer(text):
-            attrs = {k.lower(): v for k, v in RE_ATTR.findall(m.group(1))}
+            # A JSX expression that is not a plain string literal (dir={locale === "ar" ? …}) is reported as "dynamic".
+            attrs = {k.lower(): ("dynamic" if opener.strip() == "{" else v) for k, opener, v in RE_ATTR.findall(m.group(1))}
             self.html_tags.append({"where": self.loc(rel, text, m.start()), "lang": attrs.get("lang"),
                                    "dir": attrs.get("dir")})
         for m in RE_CLASS_ATTR.finditer(text):
+            for u in RE_PHYSICAL_UTIL.finditer(m.group(1)):
+                key = u.group(1) or u.group(2)
+                self.physical_utils[key].append(self.loc(rel, text, m.start(1) + u.start()))
             for cls in m.group(1).split():
                 if re.fullmatch(r"[a-zA-Z][\w:/-]*", cls):
                     self.classes[cls]["markup"] += 1
@@ -417,6 +433,8 @@ def report(scan, prims, roles, top):
         "font_sizes": [{"value": k, "count": len(v), **size_style(k, text_styles), "locations": v[:scan.max_loc]}
                        for k, v in sorted(scan.font_sizes.items(), key=lambda kv: -len(kv[1]))],
         "direction": {"html": scan.html_tags[:top],
+                      "physical_utilities": {k: {"count": len(v), "logical": LOGICAL_UTIL.get(k, k), "locations": v[:scan.max_loc]}
+                                             for k, v in sorted(scan.physical_utils.items(), key=lambda kv: -len(kv[1]))},
                       "physical_properties": {k: {"count": len(v), "locations": v[:scan.max_loc]}
                                               for k, v in sorted(scan.physical.items(), key=lambda kv: -len(kv[1]))}},
         "breakpoints": dict(sorted(scan.breakpoints.items(), key=lambda kv: -kv[1])),

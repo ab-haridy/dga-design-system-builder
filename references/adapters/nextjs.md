@@ -54,6 +54,36 @@ Tailwind 3: put the mapping from `dga-tailwind.css` in `tailwind.config` `theme.
 - `<html lang="ar" dir="rtl">` in `pages/_document.tsx` (`<Html lang="ar" dir="rtl">`).
 - The attribution goes into `<Head>` of `_document` (the script does this).
 
+## shadcn/ui
+
+`components.json` in the project root means shadcn/ui. Its components read colors as `hsl(var(--primary))` (HSL numbers wrapped by Tailwind), while dga tokens are complete colors, so a dga token cannot go inside `--primary`. Point the Tailwind colors at the tokens instead. Every shadcn component then follows the design system, light and dark, without editing its file.
+
+Tailwind 3, `tailwind.config.js`:
+
+```js
+colors: {
+  border: 'var(--dga-border-neutral-primary)',
+  input: 'var(--dga-border-neutral-primary)',
+  ring: 'var(--dga-border-black)',
+  background: 'var(--dga-background-body)',
+  foreground: 'var(--dga-text-default)',
+  primary: { DEFAULT: 'var(--dga-button-background-primary-default)', foreground: 'var(--dga-text-oncolor-primary)' },
+  secondary: { DEFAULT: 'var(--dga-background-neutral-100)', foreground: 'var(--dga-text-default)' },
+  destructive: { DEFAULT: 'var(--dga-button-background-danger-primary-default)', foreground: 'var(--dga-text-oncolor-primary)' },
+  muted: { DEFAULT: 'var(--dga-background-neutral-50)', foreground: 'var(--dga-text-secondary-paragraph)' },
+  accent: { DEFAULT: 'var(--dga-background-primary-50)', foreground: 'var(--dga-text-primary)' },
+  popover: { DEFAULT: 'var(--dga-background-card)', foreground: 'var(--dga-text-default)' },
+  card: { DEFAULT: 'var(--dga-background-card)', foreground: 'var(--dga-text-default)' },
+},
+borderRadius: { lg: 'var(--dga-radius-lg)', md: 'var(--dga-radius-md)', sm: 'var(--dga-radius-sm)' },
+fontFamily: { sans: ['var(--dga-font-family-text)'] },
+```
+
+- Opacity modifiers (`bg-primary/50`) stop working with plain `var()` colors in Tailwind 3. Search for `/[0-9]` after a color utility and replace those uses with a dga token or `color-mix()` in a CSS class.
+- shadcn's dark mode switches on the `.dark` class; dga switches on `data-theme="dark"` (and the OS setting). When the project has a theme toggle, set both, or move the toggle to `data-theme`.
+- Leave the old `--primary` … variables in place until no file reads them, then delete them in a later phase.
+- Tailwind 4 projects use `dga-tailwind.css` (see Tailwind above): map shadcn's `--color-*` theme variables to the same tokens there.
+
 ## Components
 
 Write them as JSX with `className`. Client interaction (a toggle, a counter) belongs in a `"use client"` component; the markup and classes stay the same as in `references/components/*.md`.

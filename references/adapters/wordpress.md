@@ -52,7 +52,7 @@ A freshly written theme is reported as `existing` by `detect_stack.py`, because 
 
   ```php
   add_action('wp_enqueue_scripts', function () {
-      wp_enqueue_style('dga', get_stylesheet_directory_uri() . '/assets/dga/css/dga.css', [], '1.1.0');
+      wp_enqueue_style('dga', get_stylesheet_directory_uri() . '/assets/dga/css/dga.css', [], '1.1.1');
   }, 5); // before the theme's own stylesheet
   ```
 

@@ -11,6 +11,7 @@ Prints Markdown (Arabic). Never writes to the project.
 """
 import argparse
 import datetime
+import json
 import sys
 from pathlib import Path
 
@@ -40,6 +41,9 @@ COMPONENT_MAP = {
     "pagination": ("dga-pagination", "تعديل البنية"),
     "tag": ("dga-tag", "إعادة تنسيق (فئات)"),
     "footer": ("dga-footer", "تعديل البنية"),
+    "header": ("dga-header + dga-header__nav / __item", "تعديل البنية"),
+    "hero": ("قسم بأصناف المشروع يقرأ رموز dga (لا مكون hero في النظام)", "إعادة تنسيق بالرموز"),
+    "modal": ("<dialog> أو مكون المشروع، بألوان dga وزواياه (لا مكون dialog في النظام بعد)", "إعادة تنسيق بالرموز"),
 }
 VARIANTS = {
     "alert": [("warning", "dga-alert dga-alert--warning"), ("danger", "dga-alert dga-alert--error"), ("error", "dga-alert dga-alert--error"),
@@ -62,6 +66,7 @@ def component_target(group, cls, default, stack):
     return default
 
 
+TOP_COLORS = 15
 MATCH = {"exact": "تام", "approximate": "تقريبي", "none": "لا مقابل"}
 
 
@@ -86,11 +91,23 @@ def build(root, stack=None, date=None):
         raise SystemExit(f"stack not known: {stack!r}. Pass --stack.")
     scan = scan_project.scan(root, 3)
     dest, link_file, link_how, with_js = WIRING[stack]
-    assets = copy_assets.plan(root, dest, with_demo=False, with_tailwind=info.get("tailwind") == "4", with_js=with_js)
+    if stack == "nextjs":
+        router = info.get("variant") or "app"
+        app_file = next((f"{d}/{n}.{e}" for d in ("pages", "src/pages") for n in ("_app",) for e in ("tsx", "jsx", "js")
+                         if (root / d / f"{n}.{e}").exists()), "pages/_app.tsx")
+        link_file = "app/layout.tsx" if router == "app" else app_file
+    tw_version = (info.get("tailwind") or {}).get("version") if isinstance(info.get("tailwind"), dict) else info.get("tailwind")
+    assets = copy_assets.plan(root, dest, with_demo=False, with_tailwind=tw_version == "4", with_js=with_js)
     attrib = attribution.plan(root, stack, date, None)
     colors = scan["colors"]
     direction = scan["direction"]
-    tw = info.get("tailwind") or "لا"
+    tw = tw_version or "لا"
+    shadcn = None
+    if (root / "components.json").exists():
+        try:
+            shadcn = json.loads((root / "components.json").read_text(encoding="utf-8"))
+        except ValueError:
+            shadcn = {}
     frameworks = ", ".join(info.get("css_frameworks") or []) or "لا"
     name = root.name
 
@@ -107,7 +124,8 @@ def build(root, stack=None, date=None):
            f"- إضافة طبقة كود المنصات (`{dest}/css/dga.css` والخطوط) وربطها في {link_file}.",
            f"- الألوان المكتوبة مباشرة: {colors['distinct']} (الاستعمالات: {colors['uses']}). تام: {colors['exact']}، تقريبي: {colors['approximate']}، بلا مقابل: {colors['none']}.",
            f"- فئات المكونات: {comp_count}، في {len(scan['components'])} مجموعات، تُستبدل بمكونات النظام.",
-           f"- الاتجاه الحالي (`lang`/`dir`): {', '.join(f'{a}/{b}' for a, b in langs) or 'غير محدد'}. الخصائص الفيزيائية التي تكسر RTL: {rtl_count}.",
+           f"- الاتجاه الحالي (`lang`/`dir`): {'يُضبط حسب لغة الصفحة (ديناميكي)' if any('dynamic' in pair for pair in langs) else (', '.join(f'{a}/{b}' for a, b in langs) or 'غير محدد')}. الخصائص الفيزيائية التي تكسر RTL: {rtl_count}" + (f"، والأصناف الفيزيائية في الوسوم: {sum(v['count'] for v in direction.get('physical_utilities', {}).values())}." if direction.get("physical_utilities") else "."),
+           *([f"- المشروع يستعمل shadcn/ui: ألوان مكوناته من `{(shadcn.get('tailwind') or {}).get('config', 'tailwind.config.js')}` عبر `hsl(var(--primary))` وأمثالها. ربط هذه الألوان برموز dga يغيّر كل مكونات shadcn دفعة واحدة، وهو أكبر أثر بأقل تعديل."] if shadcn is not None else []),
            "- كل التعديلات على مراحل، ويُشغَّل البناء بعد كل مرحلة.\n"]
 
     # Files
@@ -128,8 +146,14 @@ def build(root, stack=None, date=None):
         else:
             reason = "التوثيق (إلزامي) في <head>: تعليق + meta generator يذكران مستودع المهارة"
         rows.append([a["file"], {"insert": "تعديل", "update": "تعديل", "unchanged": "بلا تغيير", "manual": "يدوي"}[a["action"]], reason])
-    if any(h.get("lang") != "ar" or h.get("dir") != "rtl" for h in direction["html"]):
+    if any(h.get("lang") not in ("ar", "dynamic") or h.get("dir") not in ("rtl", "dynamic") for h in direction["html"]):
         rows += [[h["where"].rsplit(":", 1)[0], "تعديل", 'lang="ar" dir="rtl"'] for h in direction["html"]]
+    if shadcn is not None:
+        cfg = (shadcn.get("tailwind") or {}).get("config", "tailwind.config.js")
+        css = (shadcn.get("tailwind") or {}).get("css")
+        rows.append([cfg, "تعديل", "ألوان shadcn (`primary` و`secondary` و`muted` و`accent` و`destructive` و`border` و`input` و`ring` …) وزواياها تقرأ `var(--dga-…)` مباشرة بدل `hsl(var(--…))`"])
+        if css:
+            rows.append([css, "تعديل", "حذف متغيرات shadcn (`--primary` …) بعد نقلها إلى الإعداد، أو إبقاؤها لمكونات خارج Tailwind «راجع»"])
     rows += [["DESIGN_SYSTEM.md", "إضافة", "دليل المطورين، ويذكر مستودع المهارة (إلزامي)"],
              ["dga.config.json", "إضافة", "سجل التثبيت للترقية لاحقًا، وفيه مستودع المهارة في source (إلزامي)"]]
     merged = {}
@@ -151,7 +175,14 @@ def build(root, stack=None, date=None):
             roles = c.get("roles") or []
             target = f"`{c['token']}`" + (f" — مثل {', '.join(f'`{r}`' for r in roles[:3])}" if roles else "")
         rows.append([f"`{c['value']}`", f"{c['count']} ({where(c['locations'], 2)})", target, match])
-    md += ["## تحويل الألوان\n", table(["اللون الحالي", "مواضع الاستعمال", "الرمز المقابل", "التطابق"], rows)]
+    head = ["اللون الحالي", "مواضع الاستعمال", "الرمز المقابل", "التطابق"]
+    appendix = []
+    if len(rows) > TOP_COLORS:
+        shown = table(head, rows[:TOP_COLORS]) + f"\nهذه أكثر {TOP_COLORS} لونًا استعمالًا من {colors['distinct']}. الجدول الكامل في الملحق آخر التقرير" + (f" (أكثر {len(rows)} لونًا)" if len(rows) < colors["distinct"] else "") + ".\n"
+        appendix = ["## ملحق: كل الألوان المكتوبة مباشرة\n", table(head, rows)]
+    else:
+        shown = table(head, rows)
+    md += ["## تحويل الألوان\n", shown]
 
     # Fonts and sizes
     rows = [[f"`{f['value']}`", "IBM Plex Sans Arabic (`--dga-font-family-text`)", where(f["locations"])] for f in scan["fonts"]["families"]]
@@ -180,12 +211,19 @@ def build(root, stack=None, date=None):
         lines.append(f"- `!important` {conf['important']['count']} مرة: قد يغلب قواعد dga.")
     if conf["dark_mode"]:
         lines.append(f"- وضع داكن موجود ({where(conf['dark_mode'])}): يُدمج مع وضع dga الداكن أو يُعطَّل «راجع».")
-    if info.get("tailwind"):
-        lines.append(f"- Tailwind {info['tailwind']}: " + ("تُربط الرموز عبر dga-tailwind.css." if info["tailwind"] == "4" else "الإصدار 3: تُربط الرموز في tailwind.config يدويًا «راجع»."))
+    if shadcn is not None:
+        lines.append("- shadcn/ui: متغيراته أرقام HSL تُغلَّف بـ `hsl()`، ورموز dga ألوان كاملة، فلا تُوضع رموز dga داخل `--primary`. يُعدَّل الإعداد ليقرأ `var(--dga-…)` مباشرة. انظر `references/adapters/nextjs.md` قسم shadcn/ui.")
+    if tw_version:
+        lines.append(f"- Tailwind {tw_version}: " + ("تُربط الرموز عبر dga-tailwind.css." if tw_version == "4" else "تُربط ألوان `tailwind.config` وزواياه بـ `var(--dga-…)`."))
     md += ["## التعارضات\n", "\n".join(lines) + "\n" if lines else "لا شيء.\n"]
 
     # RTL and accessibility
     lines = [f"- `{prop}` {v['count']} مرة ({where(v['locations'])}): تُستبدل بالخاصية المنطقية." for prop, v in direction["physical_properties"].items()]
+    utils = direction.get("physical_utilities") or {}
+    if utils:
+        total = sum(v["count"] for v in utils.values())
+        pairs = "، ".join(f"`{k}` → `{v['logical']}` ({v['count']})" for k, v in list(utils.items())[:8])
+        lines.append(f"- أصناف Tailwind فيزيائية في الوسوم: {total}. تُستبدل بالمنطقية: {pairs}.")
     acc = scan["accessibility"]
     if acc["outline_removed"]:
         lines.append(f"- إلغاء إطار التركيز في {where(acc['outline_removed'])}: يُحذف، فإطار dga يظهر.")
@@ -198,7 +236,7 @@ def build(root, stack=None, date=None):
            "- قلب الاتجاه إلى RTL يعكس ترتيب العناصر. يُتحقق من الصفحات الرئيسية بعد المرحلة الأولى.",
            "- «راجع: أي سلوك JS يعتمد على أسماء الفئات القديمة»\n",
            "## المراحل المقترحة\n",
-           f"1. الأساس: نسخ الطبقة والخطوط، وربطها في {link_file}، و`lang`/`dir`، والتوثيق (إلزامي): ذكر مستودع المهارة في head و`DESIGN_SYSTEM.md` و`dga.config.json` وأعلى `dga.css`.",
+           f"1. الأساس: نسخ الطبقة والخطوط، وربطها في {link_file}، " + ("" if any('dynamic' in pair for pair in langs) else "و`lang`/`dir`، ") + f"والتوثيق (إلزامي): ذكر مستودع المهارة في head و`DESIGN_SYSTEM.md` و`dga.config.json` وأعلى `dga.css`.",
            "2. الألوان والخطوط: استبدال القيم المكتوبة مباشرة بالرموز حسب الجدول، وحذف رابط Google Fonts.",
            "3. المكونات: الأزرار والروابط والحقول ثم البطاقات والتنبيهات ثم الترويسة والتذييل.",
            "4. الاتجاه وإتاحة الوصول: الخصائص المنطقية، وإطار التركيز، والنص البديل.",
@@ -207,6 +245,7 @@ def build(root, stack=None, date=None):
            "المحتوى والنصوص، والروابط والمسارات، ومنطق التطبيق والخادم، والملفات خارج ما في جدول الملفات.\n",
            "## الموافقة\n",
            "هل أبدأ؟\n- كل المراحل\n- مراحل محددة: <أرقام>\n- لا\n"]
+    md += appendix
     return "\n".join(md)
 
 
